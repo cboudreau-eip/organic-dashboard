@@ -359,3 +359,14 @@ body:has(.charlie-launch) { overflow:hidden; }
 .ai-toolbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:20px 0}.ai-toolbar select{margin-left:8px;padding:8px;border:1px solid #d7e3d9;border-radius:6px;background:white}.ai-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.ai-kpis .card{padding:20px}.ai-kpis h3{font-size:15px;margin:0 0 14px}.ai-kpis strong{font-size:30px}.ai-kpis p{font-size:13px}.ai-table-wrap{overflow:auto;max-height:480px}.ai-table-wrap table{width:100%;border-collapse:collapse}.ai-table-wrap th,.ai-table-wrap td{padding:12px;text-align:left;border-bottom:1px solid #e1e8e0}.ai-table-wrap th{background:#f2f6ef;position:sticky;top:0}.ai-table-wrap small{display:block;overflow-wrap:anywhere}.ai-visibility>h3{margin-top:28px}.ai-visibility .organic-definitions{margin-top:20px}
 
 #paid-search-host:not([hidden]){display:contents}.paid-source-card{min-width:0}.paid-source-card dd{overflow-wrap:anywhere}.paid-source-tools{margin-top:16px;font-size:12px;line-height:1.6}.paid-source-tools>summary{cursor:pointer;font-weight:700}.paid-source-tools label{display:grid;gap:8px}.paid-source-tools input{width:100%;min-width:0}.paid-source-tools .research-table{overflow:auto}.paid-source-tools table{font-size:11px;border-collapse:collapse;width:100%}.paid-source-tools th,.paid-source-tools td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+/* Official Google update context stays compact alongside reporting dates. */
+.google-update-note { font-size: .78rem; color: #52665f; line-height: 1.6; margin: .7rem 0; }
+.google-update-notice { margin: .8rem 0 1rem; padding: .85rem 1rem; border: 1px solid #d6dce8; border-radius: 10px; background: #f7f7fb; font-size: .85rem; }
+.google-update-notice summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.google-update-notice ul { list-style: none; padding: 0; display: grid; gap: .85rem; }
+.google-update-notice li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; }
+.google-update-notice li > span:not(.google-update-status), .google-update-notice small { flex-basis: 100%; }
+.google-update-notice p { font-size: .78rem; line-height: 1.6; color: #52665f; }
+.google-update-status { border-radius: 5px; padding: .2rem .5rem; background: #e7edf5; color: #354c65; font-size: .75rem; font-weight: 700; }
+.google-update-status[data-status="Rolling out"] { background: #fff0d0; color: #765005; }
+.google-update-status[data-status="Completed"] { background: #eee4f6; color: #634286; }
