@@ -363,6 +363,18 @@ body:has(.charlie-launch) { overflow:hidden; }
 .google-update-note { font-size: .78rem; color: #52665f; line-height: 1.6; margin: .7rem 0; }
 .google-update-notice { margin: .8rem 0 1rem; padding: .85rem 1rem; border: 1px solid #d6dce8; border-radius: 10px; background: #f7f7fb; font-size: .85rem; }
 .google-update-notice summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.google-comparison { padding: 1.2rem; margin: 1rem 0; }
+.google-comparison > label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.google-comparison > select { width: 100%; max-width: 36rem; padding: .7rem; }
+.google-comparison-phases { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }
+.google-comparison-phases article { border: 1px solid #d6dce8; border-radius: 10px; padding: 1rem; min-width: 0; }
+.google-comparison-phases h4 { margin: 0 0 .6rem; }
+.google-comparison-phases dl > div { display: flex; justify-content: space-between; gap: .5rem; border-bottom: 1px solid #e6ece8; padding: .6rem 0; }
+.google-comparison-phases dd { margin: 0; text-align: right; font-weight: 700; }
+.google-comparison-phases small { display: block; font-weight: 400; font-size: .75rem; }
+.google-comparison-evidence { margin: 1rem 0; padding-top: .75rem; border-top: 1px solid #d6dce8; }
+.google-comparison summary { cursor: pointer; font-weight: 600; }
+@media(max-width:850px) { .google-comparison-phases { grid-template-columns: 1fr; } }
 .google-update-notice:not([open]) { background: #b4232b; border-color: #b4232b; color: #fff; }
 .google-update-notice:not([open]) summary { color: #fff; }
 .google-update-notice ul { list-style: none; padding: 0; display: grid; gap: .85rem; }
