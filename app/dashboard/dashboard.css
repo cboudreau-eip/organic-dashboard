@@ -363,6 +363,8 @@ body:has(.charlie-launch) { overflow:hidden; }
 .google-update-note { font-size: .78rem; color: #52665f; line-height: 1.6; margin: .7rem 0; }
 .google-update-notice { margin: .8rem 0 1rem; padding: .85rem 1rem; border: 1px solid #d6dce8; border-radius: 10px; background: #f7f7fb; font-size: .85rem; }
 .google-update-notice summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+.google-update-notice:not([open]) { background: #b4232b; border-color: #b4232b; color: #fff; }
+.google-update-notice:not([open]) summary { color: #fff; }
 .google-update-notice ul { list-style: none; padding: 0; display: grid; gap: .85rem; }
 .google-update-notice li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; }
 .google-update-notice li > span:not(.google-update-status), .google-update-notice small { flex-basis: 100%; }
