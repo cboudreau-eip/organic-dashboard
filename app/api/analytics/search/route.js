@@ -3,7 +3,8 @@ import { serverAuth } from '../../../../lib/auth/server';
 import { isTeamUser } from '../../../../lib/auth/config';
 import { searchPerformance } from '../../../../lib/gsc/server';
 import { DateRangeError, normalizeSelection } from '../../../../lib/gsc/dates';
-export const maxDuration = 120;
+// OAuth + availability + report queries, each with a bounded retry, fit this budget.
+export const maxDuration = 240;
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } });
@@ -20,5 +21,7 @@ export async function GET(request) {
     return reply(await searchPerformance(selection));
   }
   catch (error) {
-    if(error instanceof DateRangeError) return reply({error:error.message},400); return reply({ error: 'Google Search Console data is unavailable. Try again shortly; if this continues, check the GSC connection.' }, 503); }
+    if(error instanceof DateRangeError) return reply({error:error.message},400);
+    console.error('GSC report failed', {type:error.name,status:error.status||null});
+    return reply({ error: 'Google Search Console data is unavailable. Try again shortly; if this continues, check the GSC connection.' }, 503); }
 }
