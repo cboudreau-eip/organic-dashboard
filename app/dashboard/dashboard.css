@@ -384,3 +384,5 @@ body:has(.charlie-launch) { overflow:hidden; }
 .google-update-status { border-radius: 5px; padding: .2rem .5rem; background: #e7edf5; color: #354c65; font-size: .75rem; font-weight: 700; }
 .google-update-status[data-status="Rolling out"] { background: #fff0d0; color: #765005; }
 .google-update-status[data-status="Completed"] { background: #eee4f6; color: #634286; }
+
+.bing-controls {display:flex;flex-wrap:wrap;align-items:end;gap:1rem;margin:1rem 0}.bing-controls label {display:grid;gap:.4rem}.bing-controls select,.bing-controls input{max-width:100%;padding:.6rem;border:1px solid #bfd1c7;border-radius:8px;background:white}.bing-weekly{margin:1rem 0;padding:1rem;border:1px solid #bfd1c7;border-radius:12px}.bing-weekly summary{cursor:pointer;font-weight:700}.bing-performance .organic-table-scroll{max-height:28rem;overflow:auto}.bing-dimension{overflow-wrap:anywhere;min-width:12rem;text-align:left}.bing-performance .organic-cards strong{font-size:1.6rem}
