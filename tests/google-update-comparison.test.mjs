@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {updateComparisonWindows} from '../lib/gsc/update-comparison.js';
 import {resolvePeriod} from '../lib/gsc/dates.js';
 const update={start:'2026-11-10',end:'2026-11-24'};
+test('Discover updates do not compare web-search data',()=>assert.equal(updateComparisonWindows({...update,name:'Discover update'},'2026-12-01').phases.length,0));
 test('complete rollout produces disjoint equal length windows',()=>{
   const {phases}=updateComparisonWindows(update,'2026-12-20');
   assert.deepEqual(phases.map(p=>[p.start,p.end,p.days,p.early]),[['2026-11-10','2026-11-24',15,false],['2026-11-25','2026-12-09',15,false]]);

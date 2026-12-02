@@ -50,7 +50,7 @@ export default function SearchPerformance({onData}) {
     return () => controller.abort();
   }, [requestKey, attempt, onData]);
   return <CollapsibleSection className="organic-live gsc-performance" aria-labelledby="gsc-title" title="MedicareFAQ search performance" level={2} header={<div className="organic-heading"><div><span className="organic-badge">GOOGLE SEARCH CONSOLE · FINALIZED DATA</span><h2 id="gsc-title">MedicareFAQ search performance</h2><p>Google organic web search · www.medicarefaq.com · All countries and devices</p></div></div>}>
-    <GoogleUpdateComparison feed={googleUpdates} latest={latest}/>
+    <GoogleUpdateComparison feed={googleUpdates} latest={latest} sourceError={error} onRetrySource={()=>setAttempt(n=>n+1)}/>
     <GscDateControls selection={selection} latest={latest} onApply={next=>{onData?.({status:'loading',result:null});setResult(null);setSelection(next);setAttempt(n=>n+1);}} />
     <p className="organic-period" role="status">{result ? `${result.period.start} – ${result.period.end} vs ${result.period.priorStart} – ${result.period.priorEnd} · Pacific time` : error ? 'Live search data unavailable' : 'Loading Google search performance…'}</p>
     <GoogleUpdateNotice feed={googleUpdates} period={result?.period}/>

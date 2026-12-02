@@ -7,7 +7,7 @@ const metrics=[['clicks','Clicks'],['impressions','Impressions'],['ctr','CTR'],[
 function Values({current,previous}) {
   return <dl>{metrics.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{displayMetric(current[key],key)}{previous&&<small>{changeLabel(current[key],previous[key],key)}</small>}</dd></div>)}</dl>;
 }
-export default function GoogleUpdateComparison({feed,latest}) {
+export default function GoogleUpdateComparison({feed,latest,sourceError,onRetrySource}) {
   const [selected,setSelected]=useState('');
   const [attempt,setAttempt]=useState(0);
   const [state,setState]=useState({});
@@ -41,7 +41,7 @@ export default function GoogleUpdateComparison({feed,latest}) {
     {feed?.error&&<p role="status">Google’s update list is unavailable. Reload the dashboard to retry.</p>}
     {update&&<>
       <p><strong>{update.status}</strong> · <a href={update.url} target="_blank" rel="noreferrer">Google’s official record ↗</a>{update.start&&` · Rollout ${update.start} – ${update.end||'ongoing'}`}</p>
-      <p role="status">{windows.message}</p>
+      {!latest&&sourceError&&update.start?<p role="alert">GSC could not load its finalized-data date. <button type="button" className="button" onClick={onRetrySource}>Retry GSC data</button></p>:<p role="status">{windows.message}</p>}
       {windows.phases.length>0&&!results&&<p role="status">Loading before, during and after traffic…</p>}
       {results&&<>
         <div className="google-comparison-phases">
