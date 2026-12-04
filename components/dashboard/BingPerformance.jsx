@@ -2,28 +2,10 @@
 import {useEffect,useState} from 'react';
 import CollapsibleSection from './CollapsibleSection';
 import BingComparison from './BingComparison';
+import WeeklyTable from './BingWeeklyTable';
 import {bingPeriod,bingComparison} from '../../lib/bing/report';
 const number=value=>value==null?'Unavailable':value.toLocaleString();
 const percent=value=>value==null?'Unavailable':(value*100).toFixed(2)+'%';
-function WeeklyTable({title,report}) {
-  const dates=[...new Set(report.rows.map(row=>row.date))].sort().reverse();
-  const [chosen,setChosen]=useState(''),[search,setSearch]=useState(''),[page,setPage]=useState(0);
-  const date=dates.includes(chosen)?chosen:dates[0];
-  const rows=report.rows.filter(row=>row.date===date&&row.key.toLowerCase().includes(search.toLowerCase())).sort((a,b)=>b.clicks-a.clicks);
-  const currentPage=Math.min(page,Math.max(0,Math.ceil(rows.length/25)-1));
-  return <details className="bing-weekly"><summary>{title}</summary>
-    {report.error?<p role="alert">{report.error}</p>:!dates.length?<p>Bing returned no rows for this report. This does not establish zero traffic.</p>:<>
-      <p>Weekly top-row report, separate from the daily totals above. The date is Bing’s reported weekly date; rows are not a complete site total.</p>
-      <div className="bing-controls"><label>Reported weekly date<select value={date} onChange={e=>{setChosen(e.target.value);setPage(0);}}>{dates.map(d=><option key={d}>{d}</option>)}</select></label>
-      <label>Search {title.toLowerCase()}<input type="search" value={search} onChange={e=>{setSearch(e.target.value);setPage(0);}}/></label></div>
-      <div className="organic-table-scroll"><table><caption>{title} · {date}</caption><thead><tr><th>{title==='Top pages'?'Page':'Query'}</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Average impression position</th></tr></thead><tbody>
-      {rows.slice(currentPage*25,currentPage*25+25).map(row=><tr key={row.key}><th scope="row" className="bing-dimension">{row.key}</th><td>{number(row.clicks)}</td><td>{number(row.impressions)}</td><td>{percent(row.ctr)}</td><td>{row.position==null?'Unavailable':row.position.toFixed(1)}</td></tr>)}
-      </tbody></table></div>
-      {!rows.length&&<p>No matching rows. Clear the search to see this week’s report.</p>}
-      <div className="bing-controls"><button className="button" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous rows</button><span>{rows.length} matching rows · Page {currentPage+1}</span><button className="button" disabled={(currentPage+1)*25>=rows.length} onClick={()=>setPage(currentPage+1)}>Next rows</button></div>
-    </>}
-  </details>;
-}
 export default function BingPerformance() {
   const [data,setData]=useState(null),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[days,setDays]=useState('28'),[compare,setCompare]=useState('previous');
   useEffect(()=>{
