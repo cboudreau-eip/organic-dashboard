@@ -31,3 +31,5 @@
 @media(max-width:1000px){.fullOverview :global(.overview-kpis){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.fullOverview :global(.overview-kpis),.fullOverview :global(.overview-business-cards){grid-template-columns:1fr}.fullOverview :global(.executive-summary),.fullOverview :global(.overview-detailed-reports){padding:14px}.fullOverview :global(.dashboard-section-header){align-items:flex-start}.fullOverview form>*{min-width:0;max-width:100%}}
 @media(max-width:480px){.metrics{grid-template-columns:1fr}.filters{width:100%}.nav a{font-size:12px}.nav .brand{width:100%}.priority a{margin-left:0}.header h1{font-size:30px}.panel{padding:14px}.sectionTitle h2{font-size:21px}}
+
+.liveNav{flex-wrap:wrap;gap:12px 20px}.liveNav .period{flex-wrap:wrap;margin-left:0}

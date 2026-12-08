@@ -396,3 +396,5 @@ body:has(.charlie-launch) { overflow:hidden; }
 .dashboard-page.overview-redesigned[data-active-view="overview"] .sidebar,
 .dashboard-page.overview-redesigned[data-active-view="overview"] .content,
 .dashboard-page.overview-redesigned[data-active-view="overview"] .mobile-nav{display:none}
+
+.dashboard-page.overview-redesigned[data-active-view="overview"] .topbar{height:auto;min-height:70px;padding-block:12px;flex-wrap:wrap}
