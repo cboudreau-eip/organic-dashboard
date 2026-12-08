@@ -18,7 +18,7 @@ async function component(relative,overrides={}) {
  const {code}=await transform(source,{filename,jsc:{parser:{syntax:'ecmascript',jsx:true},transform:{react:{runtime:'automatic'}}},module:{type:'commonjs'}});
  const module={exports:{}};
  const localRequire=name=>{
-   if(Object.hasOwn(overrides,name)) return {__esModule:true,default:overrides[name]};
+   if(Object.hasOwn(overrides,name)) return typeof overrides[name]==='object'?overrides[name]:{__esModule:true,default:overrides[name]};
    if(name.startsWith('.')) return require(resolve(dirname(filename),name)+(name.endsWith('.js')?'':'.js'));
    return require(name);
  };
@@ -40,6 +40,7 @@ test('Overview retains exactly one date form across repeated period changes',asy
      './OrganicDateControls':Controls,
      './MetricHelp':({label})=>React.createElement('span',null,label),
      './PagePerformance':()=>null,
+     './GoogleUpdates':{useGoogleUpdates:()=>null,GoogleUpdateNotice:()=>null},
      './ExecutiveSummary':()=>null,
      './CollapsibleSection':({children})=>React.createElement('div',null,children),
      './OrganicConversions':()=>React.createElement('div',{'data-testid':'conversions'}),

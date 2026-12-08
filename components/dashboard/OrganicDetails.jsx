@@ -6,8 +6,9 @@ import {formatReportDate,periodParams,alignedDays} from '../../lib/posthog/perio
 import CollapsibleSection from './CollapsibleSection';
 import { useEffect, useState } from 'react';
 const number = n => n.toLocaleString('en-US');
-export default function OrganicDetails({ days, refresh, googleUpdates }) {
+export default function OrganicDetails({ days, refresh, googleUpdates, compact=false }) {
   const requestKey=periodParams(days);
+  const trendId=compact?'overview-main-trend':'organic-trend-title',pagesId=compact?'overview-main-pages':'organic-pages-title';
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
@@ -33,7 +34,7 @@ export default function OrganicDetails({ days, refresh, googleUpdates }) {
   const points = rows => rows.map((r, i) => `${x(i)},${y(r.views)}`).join(' ');
   return <div className="organic-details">
     <p className="organic-detail-note">{formatReportDate(result.period.start)} to {formatReportDate(result.period.end)} vs {formatReportDate(result.period.priorStart)} to {formatReportDate(result.period.priorEnd)} · {result.timezone}</p>
-    <CollapsibleSection className="card organic-trend" aria-labelledby="organic-trend-title" title="Organic traffic trend" level={3} header={<h3 id="organic-trend-title">Organic traffic trend</h3>}>
+    <CollapsibleSection className="card organic-trend" aria-labelledby={trendId} title="Organic traffic trend" level={3} header={<h3 id={trendId}>Organic traffic trend</h3>}>
       <p>{result.period.granularity==='hour'?'Hourly page views · 24 consecutive one-hour intervals, aligned with the preceding 24 hours':'Daily page views · Selected dates vs comparison dates, aligned by day number, not weekday'}</p>
       <div className="organic-legend"><span>━━ Current period</span><span>┄┄ Comparison period</span></div>
       <svg viewBox="0 0 770 240" role="img" aria-label="Organic page views for the current and comparison periods. Exact values are in the daily data table below.">
@@ -48,7 +49,7 @@ export default function OrganicDetails({ days, refresh, googleUpdates }) {
       {result.period.granularity==='hour'?<p className="google-update-note">Google update dates are daily; markers are omitted from this hourly chart. See Google update context above.</p>:<GoogleUpdateLegend/>}
       <details><summary>View exact values</summary><div className="organic-table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Page views<MetricHelp label="Page views" definition={METRIC_HELP.views} /></th><th scope="col">Prior date</th><th scope="col">Prior page views<MetricHelp label="Prior page views" definition={METRIC_HELP.views} /></th></tr></thead><tbody>{aligned.map(row => <tr key={row.day}><td>{row.current?formatReportDate(row.current.date):'No matching interval'}</td><td>{row.current?number(row.current.views):'N/A'}</td><td>{row.previous?formatReportDate(row.previous.date):'No matching interval'}</td><td>{row.previous?number(row.previous.views):'N/A'}</td></tr>)}</tbody></table></div></details>
     </CollapsibleSection>
-    <CollapsibleSection className="card organic-landing" aria-labelledby="organic-pages-title" title="Top organic landing pages" level={3} header={<h3 id="organic-pages-title">Top organic landing pages</h3>}><p>Up to 100 by visitors · First page of the session</p>
+    <CollapsibleSection defaultExpanded={!compact} className="card organic-landing" aria-labelledby={pagesId} title="Top organic landing pages" level={3} header={<h3 id={pagesId}>Top organic landing pages</h3>}><p>Up to 100 by visitors · First page of the session</p>
       {result.pages.length ? <div className="organic-table-scroll"><table><thead><tr><th scope="col">Landing page<MetricHelp label="Landing page" definition={METRIC_HELP.landing} /></th><th scope="col">Visitors<MetricHelp label="Visitors" definition={METRIC_HELP.visitors} /></th></tr></thead><tbody>{result.pages.map((row, i) => <tr key={`${row.page}:${i}`}><td>{row.page.replace(/^www\.medicarefaq\.com/, '')}</td><td>{number(row.visitors)}</td></tr>)}</tbody></table></div> : <p>No organic landing pages in this period.</p>}
       <p className="organic-detail-note">Visitors can enter through different pages in separate sessions, so row counts should not be added to obtain total visitors.</p>
     </CollapsibleSection>
