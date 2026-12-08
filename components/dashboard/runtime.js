@@ -19,6 +19,7 @@ if (growthAllowed) {views.splice(4,0,['ai','AI visibility']);icons.ai=icons.keyw
 if (growthAllowed) {views.splice(5,0,['plan','Content Plan']);icons.plan=icons.content;}
 function render(){
  root.dataset.activeView=state.view;
+ root.dispatchEvent(new root.ownerDocument.defaultView.CustomEvent('overview-visibility',{detail:state.view==='overview'}));
  $('organic-live-host').hidden=state.view!=='overview';
  $('gsc-live-host').hidden=state.view!=='acquisition';
  $('organic-leads-host').hidden=state.view!=='leads';
@@ -95,6 +96,7 @@ let navHTML=views.map(([key,label])=>`<button data-nav="${key}" aria-label="${la
 $('nav').innerHTML=navHTML;$('mobile-nav').innerHTML=views.map(([key,label])=>`<button data-nav="${key}">${label}</button>`).join('');
 listen('click',e=>{const target=e.target.closest('[data-nav],[data-go]');const view=target?.dataset.nav||target?.dataset.go;if(views.some(v=>v[0]===view)){state.view=view;render();scrollTo({top:0,behavior:'smooth'})}const refresh=e.target.closest('[data-refresh]');if(refresh)refreshSources(refresh.dataset.refresh)});
 render();
+listen('dashboard-navigate',event=>{if(views.some(v=>v[0]===event.detail)){state.view=event.detail;render();scrollTo({top:0,behavior:'smooth'});}});
 const stopSpeech=startPortraitSpeech(root.querySelector('.portrait-speech'));
 return ()=>{chatPending?.abort();chatPending=null;stopSpeech();controller.abort();document.body.style.overflow='';};
 }
