@@ -12,13 +12,13 @@ import PagePerformance from './PagePerformance';
 import OrganicConversions from './OrganicConversions';
 import ExecutiveSummary from './ExecutiveSummary';
 
-export default function OrganicOverview({ days, setDays }) {
+export default function OrganicOverview({ days, setDays, defaultDetailsOpen=false }) {
   const googleUpdates=useGoogleUpdates();
   const requestKey=periodParams(days);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
-  const [detailsOpen,setDetailsOpen]=useState(false);
+  const [detailsOpen,setDetailsOpen]=useState(defaultDetailsOpen);
   useEffect(() => {
     const controller = new AbortController();
     setResult(null); setError('');
