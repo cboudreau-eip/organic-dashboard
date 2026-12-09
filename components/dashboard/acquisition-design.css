@@ -51,3 +51,5 @@
 .dashboard-page .acquisition-design :focus-visible{outline:3px solid #659735;outline-offset:3px}
 @media(max-width:1000px){.dashboard-page .acquisition-sources{grid-template-columns:1fr}.dashboard-page .acquisition-sources a{padding:14px}.dashboard-page .acquisition-sources small{font-size:12px}}
 @media(max-width:600px){.dashboard-page[data-active-view="acquisition"] .content{padding:18px 12px 70px}.dashboard-page .acquisition-design :is(.gsc-performance,.bing-performance,.tracked-keywords){padding:16px}.dashboard-page .acquisition-design .organic-cards{grid-template-columns:1fr}.dashboard-page .acquisition-design :is(.gsc-date-fields,.bing-controls)>label{width:100%}.dashboard-page .acquisition-design h2{font-size:25px}.dashboard-page .acquisition-design .organic-table-scroll table{min-width:650px}}
+.dashboard-page[data-active-view="acquisition"] .topbar{height:auto;min-height:70px;padding-block:12px;flex-wrap:wrap}
+@media(max-width:600px){.dashboard-page[data-active-view="acquisition"] .topbar{position:relative}.dashboard-page .acquisition-design [id^="acquisition-"]{scroll-margin-top:12px}}
