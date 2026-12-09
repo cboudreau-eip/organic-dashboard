@@ -24,6 +24,7 @@ import PaidSearchSource from './PaidSearchSource';
 import DatoramaImport from './DatoramaImport';
 import '../growth-hunter/growth-hunter.css';
 import '../growth-hunter/growth-design.css';
+import './ai-visibility-design.css';
 
 // React owns this boundary; the preserved demo renderer owns its descendants.
 export default function Dashboard({ owner = false, userEmail, userId, growthAllowed = false }) {
