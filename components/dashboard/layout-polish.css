@@ -1,0 +1,8 @@
+/* Shared layout polish only; data, navigation and report behavior are unchanged. */
+.dashboard-page :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #659735;outline-offset:3px}
+@media(max-width:600px){
+  .dashboard-page #account-controls{justify-content:flex-start;gap:8px}
+  .dashboard-page #account-controls :is(.button,button,a){font-size:11px;padding:9px 10px;white-space:nowrap}
+  .dashboard-page .growth-hunter>.dashboard-section-header{flex-wrap:wrap;gap:14px}
+  .dashboard-page .growth-hunter>.dashboard-section-header>.heading{flex:1 1 100%;min-width:0}
+}
