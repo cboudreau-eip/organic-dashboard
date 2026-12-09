@@ -1,0 +1,53 @@
+/* Acquisition-only presentation. Source components retain all state and controls. */
+.dashboard-page[data-active-view="acquisition"] .content{max-width:1800px;background:#f8f6f2}
+.dashboard-page #gsc-live-host .acquisition-design{color:#18251d;font:14px/1.5 Arial,Helvetica,sans-serif;min-width:0}
+.dashboard-page .acquisition-title{margin:0 0 24px}
+.dashboard-page .acquisition-title>span{font-size:11px;letter-spacing:1.4px;font-weight:750;color:#376447}
+.dashboard-page .acquisition-title h1{font:bold clamp(28px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-1px;margin:7px 0}
+.dashboard-page .acquisition-title p{margin:0;color:#536259}
+.dashboard-page .acquisition-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.dashboard-page .acquisition-sources a{display:flex;align-items:center;gap:12px;padding:18px;background:#123723;color:white;text-decoration:none;border:1px solid #2f583b;border-radius:12px;box-shadow:0 5px 14px #193d2410}
+.dashboard-page .acquisition-sources a:hover{background:#1d4930;border-color:#a8ce64}
+.dashboard-page .acquisition-sources a>span{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:10px;background:#d7fa83;color:#16381f;font:bold 21px Georgia,serif}
+.dashboard-page .acquisition-sources strong{display:block;font-size:18px}
+.dashboard-page .acquisition-sources small{display:block;color:#c7d8cb;font-size:11px;margin-top:3px}
+.dashboard-page .acquisition-sources b{margin-left:auto;color:#d7fa83}
+.dashboard-page .acquisition-date-note{font-size:12px;color:#647266;margin:0 0 25px}
+.dashboard-page .acquisition-design [id^="acquisition-"]{scroll-margin-top:85px}
+.dashboard-page .acquisition-design :is(.gsc-performance,.bing-performance,.tracked-keywords){background:#fff;border:1px solid #dfdfd6;border-radius:15px;padding:24px;margin:0 0 26px;box-shadow:0 3px 4px #18291c06,0 10px 25px #18291c06}
+.dashboard-page .acquisition-design h2{font:bold 28px/1.2 Georgia,serif;letter-spacing:-.6px;color:#13251a;margin:6px 0}
+.dashboard-page .acquisition-design h3{font:bold 21px/1.25 Georgia,serif;letter-spacing:-.3px;color:#1b3223}
+.dashboard-page .acquisition-design .organic-badge{display:inline-block;background:#eaf5d8;color:#235331;padding:5px 10px;border-radius:7px;font-size:10px;letter-spacing:1px}
+.dashboard-page .acquisition-design :is(.gsc-date-controls,.bing-controls,.sem-opportunity-filters){background:#f5f7ef;border:1px solid #e0e5d8;border-radius:10px;padding:16px;margin:18px 0}
+.dashboard-page .acquisition-design :is(.gsc-date-fields,.bing-controls){display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.dashboard-page .acquisition-design label{color:#43594a;font-size:12px;font-weight:600}
+.dashboard-page .acquisition-design :is(.gsc-date-fields,.bing-controls) label{display:grid;gap:6px}
+.dashboard-page .acquisition-design :is(select,input:not([type="checkbox"]):not([type="file"])){border:1px solid #cfd9ca;border-radius:7px;background:#fff;color:#213c28;padding:9px 12px;max-width:100%;min-height:38px}
+.dashboard-page .acquisition-design .button{border-radius:7px;padding:9px 13px;border-color:#cfd9ca;background:#fff;color:#21472e}
+.dashboard-page .acquisition-design .button.primary{background:#15512f;color:#fff;border-color:#15512f}
+.dashboard-page .acquisition-design button[aria-pressed="true"],.dashboard-page .acquisition-design button[aria-current="page"]{background:#d7f59d;color:#173a22;border-color:#b7d780}
+.dashboard-page .acquisition-design .organic-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:20px 0}
+.dashboard-page .acquisition-design .organic-cards>.card{background:linear-gradient(125deg,#fff,#fcfdf9);border:1px solid #dfe3d7;border-top:3px solid #71985b;border-radius:12px;padding:20px;box-shadow:0 4px 12px #22391906;min-width:0}
+.dashboard-page .acquisition-design .overview-kpi-value,.dashboard-page .acquisition-design .organic-cards>.card>strong{font:bold 34px/1.2 Georgia,serif;letter-spacing:-1px;color:#15251a}
+.dashboard-page .acquisition-design .overview-kpi-label{font-size:13px;color:#253b2c;min-height:0}
+.dashboard-page .acquisition-design .overview-kpi-badge{font-size:13px;border:0;border-radius:20px;padding:5px 10px;box-shadow:none}
+.dashboard-page .acquisition-design .overview-kpi[data-tone="positive"]{border-top-color:#4f8d40}
+.dashboard-page .acquisition-design .overview-kpi[data-tone="negative"]{border-top-color:#c16c62}
+.dashboard-page .acquisition-design .overview-kpi-prior{border-color:#e4e8dd;padding-top:12px}
+.dashboard-page .acquisition-design :is(.gsc-trend,.gsc-comparison,.sem-opportunity-entry,.sem-history,.sem-import,.bing-weekly){border:1px solid #e0e5d9;background:#fff;border-radius:11px;padding:18px;margin:18px 0}
+.dashboard-page .acquisition-design :is(.gsc-trend,.bing-comparison) svg{display:block;width:100%;height:auto;max-height:310px}
+.dashboard-page .acquisition-design .organic-table-scroll{border:1px solid #e1e5da;border-radius:10px;overflow:auto;margin:14px 0;background:white}
+.dashboard-page .acquisition-design table{width:100%;border-collapse:collapse;font-size:12px}
+.dashboard-page .acquisition-design table :is(th,td){padding:12px 14px;border-bottom:1px solid #e6e9e0;vertical-align:top;font-variant-numeric:tabular-nums}
+.dashboard-page .acquisition-design thead th{background:#ecf2e7;color:#304534;font-size:11px;letter-spacing:.2px;white-space:nowrap}
+.dashboard-page .acquisition-design tbody th{background:transparent;color:#1a3d28;text-align:left}
+.dashboard-page .acquisition-design tbody tr:nth-child(even){background:#fafbf7}
+.dashboard-page .acquisition-design tbody tr:hover{background:#f0f7e8}
+.dashboard-page .acquisition-design table a{color:#22633b;text-underline-offset:3px}
+.dashboard-page .acquisition-design :is(.organic-definitions,.bing-weekly)>summary{font-weight:650;color:#255337;padding:5px 0;cursor:pointer}
+.dashboard-page .acquisition-design .organic-period{border-left:3px solid #7b9e49;background:#f3f7ec;padding:10px 14px;border-radius:0 7px 7px 0}
+.dashboard-page .acquisition-design .sem-stats>div{background:#f0f6e6;border:1px solid #d9e5c7;border-radius:11px;padding:18px}
+.dashboard-page .acquisition-design .sem-stats strong{font:bold 30px Georgia,serif;color:#20452a}
+.dashboard-page .acquisition-design :focus-visible{outline:3px solid #659735;outline-offset:3px}
+@media(max-width:1000px){.dashboard-page .acquisition-sources{grid-template-columns:1fr}.dashboard-page .acquisition-sources a{padding:14px}.dashboard-page .acquisition-sources small{font-size:12px}}
+@media(max-width:600px){.dashboard-page[data-active-view="acquisition"] .content{padding:18px 12px 70px}.dashboard-page .acquisition-design :is(.gsc-performance,.bing-performance,.tracked-keywords){padding:16px}.dashboard-page .acquisition-design .organic-cards{grid-template-columns:1fr}.dashboard-page .acquisition-design :is(.gsc-date-fields,.bing-controls)>label{width:100%}.dashboard-page .acquisition-design h2{font-size:25px}.dashboard-page .acquisition-design .organic-table-scroll table{min-width:650px}}
