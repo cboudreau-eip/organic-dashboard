@@ -78,3 +78,4 @@
 .dashboard-page .leads-design>.organic-definitions{background:#fff;border:1px solid #dfe5d9;border-radius:10px;padding:16px;margin:20px 0}
 @media(max-width:900px){.dashboard-page .leads-design .cohort-followups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dashboard-page .leads-design :is(.datorama-periods,.datorama-import,.leads-journey-panel){padding:16px}.dashboard-page .leads-design :is(.cohort-followups,.cohort-metrics){grid-template-columns:1fr}.dashboard-page .leads-design [id^="leads-"]{scroll-margin-top:12px}.dashboard-page .leads-design .datorama-periods .organic-heading h2{font-size:25px}.dashboard-page .leads-design .organic-heading{flex-wrap:wrap}}
+.dashboard-page .leads-design .cohort-metrics article>strong.cohort-value-unavailable{font:650 18px/1.5 Arial,sans-serif;overflow-wrap:normal}
