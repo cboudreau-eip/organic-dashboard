@@ -26,6 +26,7 @@ import '../growth-hunter/growth-hunter.css';
 import '../growth-hunter/growth-design.css';
 import './ai-visibility-design.css';
 import './content-plan-design.css';
+import './data-sources-design.css';
 
 // React owns this boundary; the preserved demo renderer owns its descendants.
 export default function Dashboard({ owner = false, userEmail, userId, growthAllowed = false }) {
