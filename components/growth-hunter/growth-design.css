@@ -49,3 +49,4 @@
 .dashboard-page .growth-hunter :focus-visible{outline:3px solid #659735;outline-offset:3px}
 @media(max-width:700px){.dashboard-page .growth-hunter>.dashboard-section-header{padding:18px;flex-wrap:wrap}.dashboard-page .growth-hunter .growth-panel{padding:16px}.dashboard-page .growth-hunter h3{font-size:24px}.dashboard-page .growth-hunter .growth-analysis-bar label,.dashboard-page .growth-hunter .growth-analysis-bar p{flex:auto}.dashboard-page .growth-hunter .growth-analysis-bar .button{width:100%}.dashboard-page .growth-hunter .growth-review{padding:16px}.dashboard-page .growth-hunter .growth-support{padding:14px}.dashboard-page .growth-hunter .growth-run-select select{width:100%}}
 @media(max-width:600px){.dashboard-page[data-active-view="growth"] .content{padding:18px 12px 70px}.dashboard-page[data-active-view="growth"] .topbar{position:relative}}
+.dashboard-page .growth-hunter :is(.growth-queue-scroll,.growth-table){position:relative}
