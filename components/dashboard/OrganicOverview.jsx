@@ -1,4 +1,5 @@
 'use client';
+import ReportingDates from './ReportingDates';
 import MetricHelp from './MetricHelp';
 import {useGoogleUpdates,GoogleUpdateNotice} from './GoogleUpdates';
 import {METRIC_HELP} from '../../lib/metric-definitions';
@@ -38,7 +39,7 @@ export default function OrganicOverview({ days, setDays, defaultDetailsOpen=fals
     
     <OrganicDateControls key={`date-controls-${requestKey}`} selection={normalizePeriod(days)} onApply={next=>{setDays(next);setAttempt(n=>n+1);}} />
     {result?.period.warnings?.map(warning=><p className="gsc-date-warning" key={warning}>{warning}</p>)}
-    <p className="organic-period" role="status">{result ? `${formatReportDate(result.period.start)} – ${formatReportDate(result.period.end)} vs ${formatReportDate(result.period.priorStart)} – ${formatReportDate(result.period.priorEnd)} · ${result.timezone}` : error ? 'Live data unavailable' : 'Loading organic search performance…'}</p>
+    {result ? <ReportingDates source="PostHog · Detailed reports" start={formatReportDate(result.period.start)} end={formatReportDate(result.period.end)} priorStart={formatReportDate(result.period.priorStart)} priorEnd={formatReportDate(result.period.priorEnd)} timezone={result.timezone} coverage="Tracking coverage varies by metric" note="These dates apply to detailed traffic, engagement and conversions. A reporting end date does not confirm complete tracking; measured coverage appears with each metric."/> : <p role="status">{error?'Live data unavailable':'Loading organic search performance…'}</p>}
     <GoogleUpdateNotice feed={googleUpdates} period={result?.period}/>
     {error && <div className="organic-error" role="alert">{error} <button type="button" className="button" onClick={() => setAttempt(attempt + 1)}>Try again</button></div>}
     <div className="organic-cards overview-kpis" aria-busy={!result && !error}>{METRICS.map(([key, label]) => {

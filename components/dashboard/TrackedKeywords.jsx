@@ -1,5 +1,6 @@
 
 'use client';
+import ReportingDates from './ReportingDates';
 import CollapsibleSection from './CollapsibleSection';
 import {useEffect,useMemo,useState} from 'react';
 import {xlsxKeywordRows} from '../../lib/growth-hunter/files';
@@ -157,7 +158,7 @@ export default function TrackedKeywords({searchData={status:'loading',result:nul
   {current&&<>
    <h3>{selected?'Saved report':'Unsaved import preview'} · {current.end}</h3>
    <p role="status">{selected?'Saved in the dashboard. Available after refresh and on your next visit.':'This preview has not been saved. Use Save report above to keep it.'}</p>
-   <p>Campaign {current.campaignId} · Report period {current.start} to {current.end} · {current.rows.length} keywords{current.scope&&' · '+current.scope.location+' · '+current.scope.device+' · '+current.scope.engine}</p>
+   <ReportingDates source="Semrush · Imported rankings" start={current.start} end={current.end} priorStart={prior?.payload.start} priorEnd={prior?.payload.end} timezone="Source report dates" coverage={current.rows.length+' keywords'+(current.scope?' · '+current.scope.location+' · '+current.scope.device+' · '+current.scope.engine:'')} note={'Campaign '+current.campaignId+'. Rankings are snapshot observations, not period averages. Choose an earlier saved snapshot below to compare.'}/>
    <div className="sem-stats"><div><span>Tracked keywords</span><strong>{current.rows.length}</strong></div><div><span>Reported positions 1–10</span><strong>{current.rows.filter(r=>r.position!=null&&r.position<=10).length}</strong></div><div><span>Rank unavailable / outside supported range</span><strong>{current.rows.filter(r=>r.position==null).length}</strong></div></div>
    {selected&&<label>Compare with an earlier snapshot on this history page<select disabled={busy} value={prior?.id||''} onChange={e=>{setPage(0);if(e.target.value)open(e.target.value,true);else {setPrior(null);setSort('position');}}}><option value="">No comparison</option>{candidates.map(s=><option key={s.id} value={s.id}>{s.summary.end} · imported {new Date(s.created_at).toLocaleString()} · {s.id.slice(0,8)}</option>)}</select></label>}
    {prior&&<p>Compared with {prior.payload.end}. Positive position change means improvement. {priorOnly} keywords appear only in the earlier export; they are not treated as lost rankings.</p>}

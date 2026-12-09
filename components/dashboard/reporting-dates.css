@@ -1,0 +1,10 @@
+.reporting-dates{margin:16px 0;padding:16px 18px;border:1px solid #d4e2d7;border-left:4px solid #256344;border-radius:12px;background:#f3f7f0;color:#183c2b;min-width:0}
+.reporting-dates .reporting-dates-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:12px;font-size:13px}
+.reporting-dates-heading>span{color:#53675b;font-size:12px}
+.reporting-dates dl{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px 20px;margin:0}
+.reporting-dates dl>div{min-width:0}.reporting-dates dt{font-size:11px;font-weight:600;color:#53675b;margin:0 0 5px}.reporting-dates dd{font-size:13px;font-weight:600;line-height:1.5;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.reporting-dates .reporting-dates-note{font-size:12px;line-height:1.5;margin:12px 0 0;padding-top:10px;border-top:1px solid #dce5d9;color:#53675b}
+.reporting-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px;background:#f6f8f3;border:1px solid #dce5d9;border-radius:12px;margin:14px 0}
+.reporting-controls>label,.reporting-controls .gsc-date-fields>label{display:grid;gap:6px;min-width:0;font-size:12px;font-weight:600}
+.reporting-controls select,.reporting-controls input{max-width:100%;min-height:40px}.reporting-controls .gsc-date-fields{display:flex;flex-wrap:wrap;align-items:end;gap:12px;width:100%}.reporting-controls>p{flex-basis:100%;margin:0;font-size:12px;line-height:1.5}
+@media(max-width:700px){.reporting-dates dl{grid-template-columns:1fr}.reporting-dates{padding:14px}.reporting-controls>label,.reporting-controls .gsc-date-fields>label{flex:1 1 150px}.reporting-controls button{min-height:40px}}

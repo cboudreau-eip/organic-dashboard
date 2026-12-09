@@ -1,3 +1,4 @@
+import ReportingDates from './ReportingDates';
 import {useState} from 'react';
 import {weeklyComparison,weeklyBaseline,filterWeeklyRows} from '../../lib/bing/weekly';
 const number=n=>n==null?'Not reported':n.toLocaleString();
@@ -17,12 +18,12 @@ export default function BingWeeklyTable({title,report}) {
  return <details className="bing-weekly"><summary>{title}</summary>
   {report.error?<p role="alert">{report.error}</p>:!dates.length?<p>Bing returned no rows for this report. This does not establish zero traffic.</p>:<>
    <p>Compare Bing’s weekly top rows. Dates are Bing’s weekly report labels, separate from the daily traffic controls. A missing query or page is not zero traffic or proof that it gained or lost rankings.</p>
-   <div className="bing-controls">
-    <label>Reported weekly date<select value={date} onChange={e=>update(setChosen,e.target.value)}>{dates.map(d=><option key={d}>{d}</option>)}</select></label>
-    <label>Weekly comparison<select value={mode} onChange={e=>update(setMode,e.target.value)}><option value="previous">Previous week</option><option value="year">52 weeks earlier</option><option value="custom">Choose earlier report</option></select></label>
+   <div className="bing-controls reporting-controls">
+    <label>Reporting period · weekly report<select value={date} onChange={e=>update(setChosen,e.target.value)}>{dates.map(d=><option key={d}>{d}</option>)}</select></label>
+    <label>Comparison period<select value={mode} onChange={e=>update(setMode,e.target.value)}><option value="previous">Previous week</option><option value="year">52 weeks earlier</option><option value="custom">Choose earlier report</option></select></label>
     {mode==='custom'&&<label>Comparison report<select value={baseline||''} disabled={!earlier.length} onChange={e=>update(setCustom,e.target.value)}>{!earlier.length&&<option value="">No earlier report</option>}{earlier.map(d=><option key={d}>{d}</option>)}</select></label>}
    </div>
-   <p role="status"><strong>{date}</strong> compared with <strong>{baseline||'No earlier report'}</strong> · {comparison.currentCount} current rows · {comparison.priorCount} comparison rows</p>
+   <ReportingDates source={'Bing · '+title} start={date} end={date} priorStart={baseline} priorEnd={baseline} comparison="No earlier report" timezone="Weekly report labels · not daily traffic dates" coverage={comparison.currentCount+' current rows · '+comparison.priorCount+' comparison rows'} note="Only returned top rows are covered. A missing row or report is not zero traffic."/>
    {mode==='year'&&<p>52 weeks earlier aligns the weekly reporting day; it is not an exact calendar-date year-over-year comparison.</p>}
    {!comparison.available&&<p role="status">Comparison unavailable: Bing returned no top rows for one of these report dates. Choose an earlier available report to compare. Missing reports are never substituted with another week.</p>}
    {comparison.available&&<p>{comparison.rows.filter(r=>r.status==='gaining').length} gaining · {comparison.rows.filter(r=>r.status==='losing').length} losing · {comparison.rows.filter(r=>r.status==='unchanged').length} unchanged · {comparison.rows.filter(r=>r.status.endsWith('-only')).length} present in only one report. Gains and losses describe clicks among matched top rows, not site-wide totals.</p>}

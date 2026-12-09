@@ -1,4 +1,5 @@
 'use client';
+import ReportingDates from './ReportingDates';
 import MetricHelp from './MetricHelp';
 import DatoramaCohorts from './DatoramaCohorts';
 import {METRIC_HELP} from '../../lib/metric-definitions';
@@ -18,19 +19,19 @@ export default function DatoramaPeriods(){
  function apply(e){e.preventDefault();const p={mode:draft.mode,compare:draft.compare};if(draft.mode==='month')p.month=draft.month;if(draft.mode==='custom'){p.start=draft.start;p.end=draft.end;}if(draft.compare==='custom'){p.priorStart=draft.priorStart;p.priorEnd=draft.priorEnd;}const next=new URLSearchParams(p).toString();if(next===query)setRetry(n=>n+1);else setQuery(next);}
  return <CollapsibleSection className="card datorama-periods" aria-labelledby="datorama-period-title" title="Leads & policies over time" level={2} header={<div className="organic-heading"><div><span className="organic-badge">DATORAMA · PERIOD COMPARISON</span><h2 id="datorama-period-title">Leads & policies over time</h2></div>{data&&<a href={data.url} target="_blank" rel="noreferrer">Open source report ↗</a>}</div>}>
   
-  {draft&&<form className="datorama-period-form" onSubmit={apply}>
+  {draft&&<form className="datorama-period-form reporting-controls" onSubmit={apply}>
    <label>Reporting period<select value={draft.mode} onChange={e=>edit('mode',e.target.value)}><option value="month">Calendar month</option><option value="mtd">Latest month to date</option><option value="custom">Custom dates</option></select></label>
    {draft.mode==='month'&&<label>Month<input type="month" required value={draft.month} onChange={e=>edit('month',e.target.value)}/></label>}
-   {draft.mode==='custom'&&<><label>From<input type="date" required value={draft.start} onChange={e=>edit('start',e.target.value)}/></label><label>Through<input type="date" required value={draft.end} onChange={e=>edit('end',e.target.value)}/></label></>}
-   <label>Compare with<select value={draft.compare} onChange={e=>edit('compare',e.target.value)}><option value="previous">{draft.mode==='month'?'Previous month':draft.mode==='mtd'?'Same days, previous month':'Previous equal-length period'}</option><option value="year">Same dates, previous year</option><option value="custom">Custom comparison</option></select></label>
-   {draft.compare==='custom'&&<><label>Comparison from<input type="date" required value={draft.priorStart} onChange={e=>edit('priorStart',e.target.value)}/></label><label>Comparison through<input type="date" required value={draft.priorEnd} onChange={e=>edit('priorEnd',e.target.value)}/></label></>}
-   <button className="button primary" type="submit" disabled={busy}>Apply comparison</button>
+   {draft.mode==='custom'&&<><label>Start date<input type="date" required value={draft.start} onChange={e=>edit('start',e.target.value)}/></label><label>End date<input type="date" required value={draft.end} onChange={e=>edit('end',e.target.value)}/></label></>}
+   <label>Comparison period<select value={draft.compare} onChange={e=>edit('compare',e.target.value)}><option value="previous">{draft.mode==='month'?'Previous month':draft.mode==='mtd'?'Same days, previous month':'Previous equal-length period'}</option><option value="year">Same dates, previous year</option><option value="custom">Custom comparison</option></select></label>
+   {draft.compare==='custom'&&<><label>Comparison start<input type="date" required value={draft.priorStart} onChange={e=>edit('priorStart',e.target.value)}/></label><label>Comparison end<input type="date" required value={draft.priorEnd} onChange={e=>edit('priorEnd',e.target.value)}/></label></>}
+   <button className="button primary" type="submit" disabled={busy}>Apply dates</button>
   </form>}
   {busy&&<p role="status">Loading Datorama comparison…</p>}
   {error&&<p role="alert" className="organic-error">{error} <button className="button" onClick={()=>setRetry(n=>n+1)}>Retry</button></p>}
   {data&&<>
    <p className="organic-period" data-tour="lead-scope"><strong>Website scope:</strong> {data.scope}</p>
-   <p className="organic-period"><strong>{data.current.start} to {data.current.end}</strong> ({data.current.days} days) compared with <strong>{data.previous.start} to {data.previous.end}</strong> ({data.previous.days} days)</p>
+   <ReportingDates source="Datorama · Imported snapshot" start={data.current.start} end={data.current.end} priorStart={data.previous.start} priorEnd={data.previous.end} timezone="Source calendar dates · timezone unconfirmed" coverage={'Lead data through '+data.leadDataThrough+(data.metrics.some(m=>m.missingDays||m.previous.missingDays)?' · Some metrics incomplete':'')} note={data.current.days+' current days / '+data.previous.days+' comparison days. Policies stay with the lead-created date. Coverage differs by metric; blanks are not zero.'}/>
    <div className="datorama-meta"><span>Imported snapshot</span><span>Lead data through {data.leadDataThrough}</span><details><summary>Source & freshness</summary><p>{data.dateBasis}. {data.scope}</p><p>Imported {new Date(data.exportedAt).toLocaleString()} · History: {data.available.start} to {data.available.end}. This is an imported snapshot, not a live feed.</p></details></div>
    {data.overlapping&&<p className="datorama-gap">The selected periods overlap.</p>}
    {data.metrics.some(m=>m.missingDays||m.previous.missingDays)&&<p className="datorama-gap" role="status"><strong>Some daily data is incomplete.</strong> Affected metrics show reported subtotals. Changes require complete data in both periods; daily averages require complete data in that period. Blanks are not counted as zero.</p>}

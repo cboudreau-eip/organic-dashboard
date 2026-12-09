@@ -1,4 +1,5 @@
 'use client';
+import ReportingDates from './ReportingDates';
 import MetricHelp from './MetricHelp';
 import {METRIC_HELP} from '../../lib/metric-definitions';
 import {formatReportDate,periodParams} from '../../lib/posthog/period';
@@ -46,7 +47,7 @@ export default function OrganicConversions({ days, detailed = false }) {
   const stages = [['Organic landing sessions',c.sessions],['ZIP submitted after page view',c.quoteStarts],['Contact submitted after ZIP',c.completedFunnel]];
   return <CollapsibleSection className="organic-conversions" title={heading} level={3} header={<h3>{heading}</h3>}>
     
-    <p className="organic-detail-note">{formatReportDate(period.start)} – {formatReportDate(period.end)} vs {formatReportDate(period.priorStart)} – {formatReportDate(period.priorEnd)} · {data.timezone}</p>
+    <ReportingDates source="PostHog · Conversions" start={formatReportDate(period.start)} end={formatReportDate(period.end)} priorStart={formatReportDate(period.priorStart)} priorEnd={formatReportDate(period.priorEnd)} timezone={data.timezone} coverage="Recorded events in the selected stream" note="These are tracked website actions. Missing tracking cannot establish that no leads or completed journeys occurred."/>
     {period.warnings?.map(warning=><p className="gsc-date-warning" key={warning}>{warning}</p>)}
     <p>Sessions starting on MedicareFAQ through organic search, including tracked contact steps on the shared quote site.</p>
     {data.fetchedAt&&<p className="organic-detail-note">Last successful {data.hasSavedReport?'report':'sections'} retrieval: {new Date(data.fetchedAt).toLocaleString()}{data.stale?' · Saved results for the dates shown above.':''}</p>}

@@ -1,4 +1,5 @@
 import './globals.css';
+import '../components/dashboard/reporting-dates.css';
 export const metadata = {
   metadataBase: new URL('https://organic-dashboard-psi.vercel.app'),
   title: { default: 'Organic Growth', template: '%s | Organic Growth' },
