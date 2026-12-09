@@ -13,7 +13,7 @@ export default function DatoramaCohorts({data}) {
   const cohort = months.find(m => m.month === selected) || months.find(m => !m.partial) || months[0];
   if (!cohort) return null;
   const metrics = cohortMetrics(cohort);
-  return <CollapsibleSection className="datorama-cohorts" title="Monthly lead cohorts & four-month follow-up" level={3}>
+  return <CollapsibleSection id="leads-cohorts" className="datorama-cohorts" title="Monthly lead cohorts & four-month follow-up" level={3}>
     <p>Keep every lead’s results in the month the lead was created. An August lead that buys in October still belongs to August.</p>
     <label className="cohort-picker">Lead-created month<select value={cohort.month} onChange={e => setSelected(e.target.value)}>{months.map(m => <option key={m.month} value={m.month}>{label(m.month)}{m.partial ? ' (partial month)' : ''}</option>)}</select></label>
     <p><strong>{label(cohort.month)} cohort</strong> · Lead dates {cohort.start}–{cohort.end}. Latest imported results, exported {new Date(data.exportedAt).toLocaleDateString('en-US', {timeZone: 'UTC'})}.</p>
