@@ -1,0 +1,51 @@
+/* Growth Hunter presentation only: saved research, forms and actions retain their behavior. */
+.dashboard-page[data-active-view="growth"] .content{max-width:1800px;background:#f8f6f2}
+.dashboard-page[data-active-view="growth"] .topbar{height:auto;min-height:70px;padding-block:12px;flex-wrap:wrap}
+.dashboard-page .growth-hunter{max-width:none;min-width:0;color:#18251d;font:14px/1.5 Arial,Helvetica,sans-serif}
+.dashboard-page .growth-hunter>.dashboard-section-header{background:#edf4e8;border:1px solid #d9e4d1;border-radius:14px;padding:24px;margin-bottom:18px;align-items:flex-start}
+.dashboard-page .growth-hunter .eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:750;color:#376447}
+.dashboard-page .growth-hunter h2{font:bold clamp(28px,3vw,40px)/1.15 Georgia,serif;letter-spacing:-1px;margin:7px 0;color:#142a1c}
+.dashboard-page .growth-hunter h3{font:bold 27px/1.2 Georgia,serif;letter-spacing:-.5px;color:#173b24}
+.dashboard-page .growth-hunter h4{font-family:Georgia,serif;color:#1b3825}
+.dashboard-page .growth-hunter .heading p{margin:8px 0 0;color:#536259}
+.dashboard-page .growth-hunter .growth-panel{background:#fff;border:1px solid #dfdfd6;border-radius:15px;padding:24px;margin:22px 0;box-shadow:0 3px 4px #18291c06,0 10px 25px #18291c06;min-width:0}
+.dashboard-page .growth-hunter .growth-note{background:#edf5df;border:1px solid #dce8c7;border-left:4px solid #8bad4e;border-radius:9px;color:#365135;font-size:13px}
+.dashboard-page .growth-hunter .growth-analysis-bar{background:#123723;color:#e2ecdf;border:1px solid #2f583b;border-radius:12px;padding:20px;margin:22px 0;box-shadow:0 5px 14px #193d2410}
+.dashboard-page .growth-hunter .growth-analysis-bar legend{color:#d7fa83;font-weight:700;font-size:12px;letter-spacing:.4px;padding-bottom:10px}
+.dashboard-page .growth-hunter .growth-analysis-bar label{color:#f2f7eb;flex:0 1 240px}
+.dashboard-page .growth-hunter .growth-analysis-bar p{font-size:12px;color:#cbdccf;flex:1 1 240px;margin:0}
+.dashboard-page .growth-hunter .growth-analysis-bar .button.primary{background:#d7fa83;color:#15381f;border-color:#d7fa83;font-weight:750}
+.dashboard-page .growth-hunter .button{border-radius:7px;padding:10px 14px;border-color:#cfd9ca;background:#fff;color:#21472e}
+.dashboard-page .growth-hunter .button.primary{background:#15512f;color:#fff;border-color:#15512f}
+.dashboard-page .growth-hunter :is(input:not([type="checkbox"]),select,textarea){max-width:100%;min-width:0;border:1px solid #cfd9ca;border-radius:7px;background:#fff;color:#213c28;font:inherit;padding:10px 12px;box-sizing:border-box}
+.dashboard-page .growth-hunter :is(.growth-fields,.growth-queue-controls) label{min-width:0}
+.dashboard-page .growth-hunter .growth-fields label{flex:1 1 240px}
+.dashboard-page .growth-hunter .growth-fields select{width:100%}
+.dashboard-page .growth-hunter .growth-run-select{background:#f5f7ef;border:1px solid #e0e5d8;border-radius:10px;padding:16px;font-size:12px;font-weight:650;color:#43594a}
+.dashboard-page .growth-hunter .growth-period{border-left:3px solid #7b9e49;background:#f3f7ec;padding:14px 17px;border-radius:0 8px 8px 0}
+.dashboard-page .growth-hunter .growth-queue-stats>div{background:linear-gradient(125deg,#fff,#f8fbf1);border:1px solid #dfe3d7;border-top:3px solid #71985b;border-radius:12px;padding:20px;box-shadow:0 4px 12px #22391906}
+.dashboard-page .growth-hunter .growth-queue-stats strong{font:bold 34px/1.2 Georgia,serif;letter-spacing:-.6px;color:#203d27}
+.dashboard-page .growth-hunter .growth-queue-controls{background:#f5f7ef;border:1px solid #e0e5d8;border-radius:10px;padding:16px;margin:20px 0}
+.dashboard-page .growth-hunter :is(.growth-queue-scroll,.growth-table){border:1px solid #e1e5da;border-radius:10px;overflow:auto;background:white}
+.dashboard-page .growth-hunter table{width:100%;border-collapse:collapse;font-size:12px}
+.dashboard-page .growth-hunter table :is(th,td){padding:13px 14px;border-bottom:1px solid #e6e9e0;font-variant-numeric:tabular-nums}
+.dashboard-page .growth-hunter thead th{background:#ecf2e7;color:#304534;font-size:11px;letter-spacing:.2px}
+.dashboard-page .growth-hunter tbody tr:nth-child(even){background:#fafbf7}
+.dashboard-page .growth-hunter tbody tr:hover{background:#f0f7e8}
+.dashboard-page .growth-hunter .growth-loss{display:inline-block;border-radius:18px;padding:4px 9px;background:#fce9e5;color:#a33d2d;font-size:15px;font-weight:700}
+.dashboard-page .growth-hunter .growth-signal{background:#eef4dc;color:#43602c;border:1px solid #dce6c7;border-radius:7px}
+.dashboard-page .growth-hunter .growth-page-name{font-size:14px;color:#1b452d}
+.dashboard-page .growth-hunter .growth-page-path{color:#637364}
+.dashboard-page .growth-hunter .growth-support{border:1px solid #dfe5d9;background:#fafbf7;border-radius:10px;padding:16px 18px;margin-top:18px}
+.dashboard-page .growth-hunter :is(.growth-support,.growth-panel)>summary{font-weight:650;color:#255337;cursor:pointer;line-height:1.6}
+.dashboard-page .growth-hunter .growth-support[open]>summary{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #dfe5d9}
+.dashboard-page .growth-hunter .growth-review{border:1px solid #d5e0cd;border-top:4px solid #81a34b;border-radius:12px;padding:24px;box-shadow:0 8px 24px #213c2309}
+.dashboard-page .growth-hunter .growth-review-heading h4{font:bold 26px/1.25 Georgia,serif;letter-spacing:-.4px;overflow-wrap:anywhere}
+.dashboard-page .growth-hunter .growth-review-metrics>div{background:#f2f7e9;border:1px solid #dfe8d1;border-radius:10px;padding:18px}
+.dashboard-page .growth-hunter .growth-review-metrics dd{font:bold 23px/1.4 Georgia,serif;color:#20452a}
+.dashboard-page .growth-hunter .growth-review-section h5{font-size:17px;color:#21472e}
+.dashboard-page .growth-hunter .growth-keywords{background:#f9fbf5;border-color:#dde6d3;border-radius:10px}
+.dashboard-page .growth-hunter .growth-snapshots li{background:#fff;padding:16px;border:1px solid #e0e6d9;border-radius:9px;margin:10px 0}
+.dashboard-page .growth-hunter :focus-visible{outline:3px solid #659735;outline-offset:3px}
+@media(max-width:700px){.dashboard-page .growth-hunter>.dashboard-section-header{padding:18px;flex-wrap:wrap}.dashboard-page .growth-hunter .growth-panel{padding:16px}.dashboard-page .growth-hunter h3{font-size:24px}.dashboard-page .growth-hunter .growth-analysis-bar label,.dashboard-page .growth-hunter .growth-analysis-bar p{flex:auto}.dashboard-page .growth-hunter .growth-analysis-bar .button{width:100%}.dashboard-page .growth-hunter .growth-review{padding:16px}.dashboard-page .growth-hunter .growth-support{padding:14px}.dashboard-page .growth-hunter .growth-run-select select{width:100%}}
+@media(max-width:600px){.dashboard-page[data-active-view="growth"] .content{padding:18px 12px 70px}.dashboard-page[data-active-view="growth"] .topbar{position:relative}}
