@@ -33,3 +33,11 @@
 @media(max-width:480px){.metrics{grid-template-columns:1fr}.filters{width:100%}.nav a{font-size:12px}.nav .brand{width:100%}.priority a{margin-left:0}.header h1{font-size:30px}.panel{padding:14px}.sectionTitle h2{font-size:21px}}
 
 .liveNav{flex-wrap:wrap;gap:12px 20px}.liveNav .period{flex-wrap:wrap;margin-left:0}
+
+/* Report shortcuts; global navigation lives in the dashboard shell. */
+.liveNav{background:#edf4e8;color:#193c26;border-bottom:1px solid #d9e4d1;padding:16px 24px}
+.liveNav a{color:#214b2e;font-size:12px}
+.liveNav .period{margin-left:auto;border:0;padding-left:0}
+.liveNav .period select{background:#fff;color:#193c26;border-color:#cddbc6}
+@media(min-width:1101px) and (max-width:1450px){.middle{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.header{flex-wrap:wrap}}
+@media(max-width:800px){.liveNav .period{margin-left:0}.liveNav{padding:14px 16px}}

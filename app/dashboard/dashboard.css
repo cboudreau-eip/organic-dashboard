@@ -391,10 +391,21 @@ body:has(.charlie-launch) { overflow:hidden; }
 
 .bing-weekly-comparison{min-width:780px}.bing-weekly-comparison .bing-dimension{min-width:240px;max-width:480px}.bing-row-metrics{margin-top:8px;font-weight:400;font-size:12px}.bing-row-metrics dd{margin:3px 0 12px}.bing-row-metrics summary{cursor:pointer}.bing-weekly-finding{font-weight:600}.bing-weekly-finding[data-status="gaining"]{color:#176b52}.bing-weekly-finding[data-status="losing"]{color:#a53131}
 
-/* Overview uses its isolated Design 3 surface; existing sections retain their layout. */
+/* Overview keeps its isolated report styling and uses the shared navigation. */
 .dashboard-page.overview-redesigned[data-active-view="overview"] .shell{display:block;min-height:0}
-.dashboard-page.overview-redesigned[data-active-view="overview"] .sidebar,
-.dashboard-page.overview-redesigned[data-active-view="overview"] .content,
-.dashboard-page.overview-redesigned[data-active-view="overview"] .mobile-nav{display:none}
-
+.dashboard-page.overview-redesigned[data-active-view="overview"] .sidebar{display:flex;position:fixed;left:0;top:0;width:226px;z-index:21}
+.dashboard-page.overview-redesigned[data-active-view="overview"] .main{margin-left:226px}
+.dashboard-page.overview-redesigned[data-active-view="overview"] .content{display:none}
+.dashboard-overview-surface{margin-left:226px;min-width:0}
+.dashboard-overview-surface[hidden]{display:none}
 .dashboard-page.overview-redesigned[data-active-view="overview"] .topbar{height:auto;min-height:70px;padding-block:12px;flex-wrap:wrap}
+@media(max-width:1100px){
+ .dashboard-page.overview-redesigned[data-active-view="overview"] .sidebar{width:70px}
+ .dashboard-page.overview-redesigned[data-active-view="overview"] .main,.dashboard-overview-surface{margin-left:70px}
+}
+@media(max-width:760px){
+ .dashboard-page.overview-redesigned[data-active-view="overview"] .sidebar{display:none}
+ .dashboard-page.overview-redesigned[data-active-view="overview"] .main,.dashboard-overview-surface{margin-left:0}
+ .dashboard-overview-surface{padding-bottom:80px}
+}
+@media print{.dashboard-page.overview-redesigned[data-active-view="overview"] .main,.dashboard-overview-surface{margin-left:0}}
