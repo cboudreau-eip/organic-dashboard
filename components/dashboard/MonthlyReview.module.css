@@ -60,3 +60,37 @@
   .review th,.review td {padding:8px 4px}
   .review small {font-size:11px}
 }
+
+.briefing {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);border:1px solid #d9e0d5;border-radius:15px;overflow:hidden;background:white;box-shadow:0 3px 9px #122b2109}
+.readout,.decisions {padding:clamp(16px,2vw,26px);min-width:0;overflow-wrap:anywhere}
+.readout {background:#103725;color:#fff}
+.area {display:block;font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.07em;color:#246045}
+.readout .area {color:#d4f67f}
+.readout h3 {margin-top:8px;font-size:clamp(22px,2vw,27px);line-height:1.24;color:#fff}
+.readout ul {list-style:none;padding:0;margin:14px 0}
+.readout li {font-size:14px;padding:9px 0;border-bottom:1px solid #ffffff26}
+.readout summary,.readout a {color:#d6f88b}
+.readout summary,.more>summary {padding:8px 0;font-size:13px}
+.readout p,.readout small {color:#dcece3}
+.driver {margin:10px 0 14px}
+.pageMove {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;margin:12px 0;font-size:13px}
+.pageMove .loss {color:#ffbaab}
+.pageMove .gain {color:#d4f67f}
+.pageMove b {min-width:38px;text-align:right}
+.decisions>p {margin:4px 0 12px}
+.priority {border-top:1px solid #e0e8dd}
+.priority>summary {display:grid;grid-template-columns:30px 1fr auto;align-items:start;gap:10px;padding:13px 0;color:#122b21}
+.priority>summary::-webkit-details-marker {display:none}
+.priority>summary:after {content:'+';font-size:20px;line-height:1;color:#166543}
+.priority[open]>summary:after {content:'−'}
+.priority>summary strong {display:block;font-size:15px;margin:2px 0}
+.priority>summary:hover strong {text-decoration:underline}
+.question {display:block;color:#43594c;font-weight:400;font-size:13px}
+.rank {display:grid;place-items:center;width:30px;aspect-ratio:1;background:#e6f6bd;color:#123924;border-radius:9px;font-size:15px}
+.reason {padding:14px;display:grid;gap:10px;background:#f3f7ee;border-radius:10px;margin:0 0 14px}
+.reason p,.reason a,.more p {font-size:13px}
+.reason a {color:#155a39;text-decoration:underline}
+.more {border-top:1px solid #e0e8dd}
+.more p {margin-bottom:12px}
+@container (max-width:920px) {.briefing {grid-template-columns:minmax(0,1fr)}}
+@container (max-width:480px) {.pageMove {grid-template-columns:1fr auto}.pageMove a {grid-column:1/-1}.priority>summary {gap:7px}}

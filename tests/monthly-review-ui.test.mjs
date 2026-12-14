@@ -22,6 +22,15 @@ test('Monthly review loads only on demand, labels gaps and clears results on mon
   const calls=[];
   globalThis.fetch=async url=>{
     calls.push(url);
+    if(url.includes('/search?') && url.endsWith('compare=previous')) {
+      const daily=Array.from({length:61},(_,i)=>({keys:[new Date(Date.UTC(2026,9,1+i)).toISOString().slice(0,10)]}));
+      return Response.json({daily,availableThrough:'2026-11-30',
+        period:{start:'2026-11-01',end:'2026-11-30',priorStart:'2026-10-01',priorEnd:'2026-10-31'},
+        current:{clicks:3016,impressions:625494,position:22.7,ctr:0.0048},
+        previous:{clicks:6072,impressions:1123032,position:14.3,ctr:0.0054},
+        comparisons:{pages:[{key:'https://www.medicarefaq.com/faqs/irmaa/',current:{clicks:227},previous:{clicks:491}}],
+          queries:[{key:'best medicare supplement plans',current:{position:12,impressions:85}}]}});
+    }
     if(url.endsWith('/periods')) return Response.json({leadDataThrough:'2026-11-08',months:[
       {month:'2026-11',metrics:[{key:'eipLeads',reportedDays:8,total:146,missingDays:22}]}
     ]});
@@ -39,11 +48,27 @@ test('Monthly review loads only on demand, labels gaps and clears results on mon
     assert.match(document.body.textContent,/Partial · 8 of 30 days/);
     assert.match(document.body.textContent,/No Nov 2025 baseline/);
     assert.match(document.body.textContent,/Oct 2026/);
+    assert.match(document.body.textContent,/Google clicks fell by 3,056/);
+    const briefing=document.querySelector('[aria-label="Monthly briefing"]');
+    const expand=async pattern=>{
+      const summary=[...briefing.querySelectorAll('summary')].find(el=>pattern.test(el.textContent));
+      assert.ok(summary);
+      await act(async()=>summary.click());
+      assert.equal(summary.parentElement.open,true);
+      return summary.parentElement;
+    };
+    const before=calls.length;
+    assert.match((await expand(/What changed in search/)).textContent,/2,690 fewer clicks/);
+    const page=await expand(/Review .*irmaa/);
+    assert.equal(page.querySelector('a').href,'https://www.medicarefaq.com/faqs/irmaa/');
+    assert.match(page.textContent,/Proposed lead/);
+    assert.match((await expand(/Other recommendations/)).textContent,/best medicare supplement plans/);
+    assert.equal(calls.length,before);
     await act(async()=>{
       Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set.call(input,'2026-10');
       input.dispatchEvent(new window.Event('input',{bubbles:true}));
     });
-    assert.doesNotMatch(document.body.textContent,/Coverage for Nov 2026/);
+    assert.doesNotMatch(document.body.textContent,/Coverage for Nov 2026|Google clicks fell|Meeting priorities/);
     assert.equal(document.querySelector('button').textContent,'Run review');
   } finally {
     await act(async()=>root.unmount());

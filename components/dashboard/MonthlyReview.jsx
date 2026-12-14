@@ -64,6 +64,73 @@ function Evidence({report}) {
   </section>;
 }
 
+function Priority({item,rank}) {
+  return <details className={s.priority}>
+    <summary>
+      <span className={s.rank}>{rank}</span>
+      <span><span className={s.area}>{item.area}</span>
+        <strong>{item.title}</strong>
+        <span className={s.question}>{item.decision}</span>
+      </span>
+    </summary>
+    <div className={s.reason}>
+      <div><b>Evidence</b><p>{item.evidence}</p>{item.context && <p>{item.context}</p>}
+        {item.href && <a href={item.href} target="_blank" rel="noopener noreferrer">{item.href} ↗</a>}
+      </div>
+      <div><b>Recommended action</b><p>{item.action}</p></div>
+      <div><b>Discuss during the meeting</b><p>{item.slot} · Proposed lead — {item.owner}</p></div>
+      <div><b>How to check</b><p>{item.measure}</p></div>
+    </div>
+  </details>;
+}
+
+function Analysis({report}) {
+  const {analysis,periods}=report;
+  if (!analysis) return <p role="status">Analysis unavailable. Review the source reports below.</p>;
+  const {movements,drivers,pages,actions,summary}=analysis;
+  const changes=[...pages.losses,...pages.gains];
+  const extra=actions.slice(3);
+  return <section className={s.briefing} aria-label="Monthly briefing">
+    <div className={s.readout}>
+      <span className={s.area}>Performance · {title(periods[0])}</span>
+      <h3>{summary || (movements.length?'Monthly results':'No reliable comparison yet')}</h3>
+      {movements.length>0?<ul>{movements.map(text=><li key={text}>{text}</li>)}</ul>:
+        <p>Check coverage below before drawing conclusions about performance.</p>}
+      {drivers.length>0 && <details>
+        <summary>What changed in search</summary>
+        {drivers.map(d=><div key={d.source} className={s.driver}><b>{d.headline}</b><p>{d.text}</p></div>)}
+        <small>Compared with {title(periods[1])}. These calculations separate visibility from click-through rate. Seasonality, search updates and site changes need separate investigation.</small>
+      </details>}
+      {changes.length>0 && <details>
+        <summary>Google pages gaining or losing clicks</summary>
+        <small>Largest changes among pages returned for both months. Missing rows are excluded.</small>
+        {changes.map(p=><div className={s.pageMove} key={p.href}>
+          <a href={p.href} target="_blank" rel="noopener noreferrer">{p.path}</a>
+          <span>{number(p.prior)} → {number(p.current)}</span>
+          <b className={p.delta>0?s.gain:s.loss}>{p.delta>0?'+':''}{number(p.delta)}</b>
+        </div>)}
+      </details>}
+    </div>
+    <div className={s.decisions}>
+      <h3>Meeting priorities</h3>
+      <p>Open a decision for the evidence, proposed lead and success measure.</p>
+      {actions.slice(0,3).map((item,i)=><Priority key={item.id} rank={i+1} item={item}/>)}
+      {!actions.length && <p>No action met the evidence checks for this month.</p>}
+      {extra.length>0 && <details className={s.more}>
+        <summary>Other recommendations ({extra.length})</summary>
+        {extra.map((item,i)=><Priority key={item.id} rank={i+4} item={item}/>)}
+      </details>}
+      {actions.length>0 && <small>55–60 min · Confirm owners, deadlines and success measures for the decisions you make.</small>}
+      <details className={s.more}>
+        <summary>How priorities are selected</summary>
+        <p>Rules put missing data and tracking checks first, then page losses, business outcomes and growth opportunities. The first three are suggested discussion items. No work is assigned automatically.</p>
+        <p>Google page changes require both months. We look for plan-related buying language with average positions greater than 10 and up to 20, favoring longer searches and explicit purchase intent. Semrush candidates require commercial or transactional intent, difficulty of 30 or less, positive search volume and no reported top-100 position. Higher volume ranks first.</p>
+        <p>Otterly prompts require competitor mentions and zero MedicareFAQ mentions and citations. A shared acronym with the largest declining page takes priority, then competitor mentions. Any suggested page match needs confirmation.</p>
+      </details>
+    </div>
+  </section>;
+}
+
 function Findings({report}) {
   const {periods,sections,pages,snapshots}=report;
   const issues=sections.filter(section=>section.coverage[0]!=='Reported');
@@ -159,7 +226,7 @@ export default function MonthlyReview() {
     </div>
     {progress && <div className={s.card} role="status">{progress}</div>}
     {error && <p role="alert">{error}</p>}
-    {report && <Findings report={report}/>}
+    {report && <><Analysis report={report}/><Findings report={report}/></>}
     {!progress && !report && <div className={s.card}><h3>Check coverage before the meeting</h3>
       <p>Run the review to check PostHog, Google Search Console, Bing, Datorama, Semrush and Otterly. This reads existing reports without changing imports or saved work.</p>
     </div>}
