@@ -409,3 +409,30 @@ body:has(.charlie-launch) { overflow:hidden; }
  .dashboard-overview-surface{padding-bottom:80px}
 }
 @media print{.dashboard-page.overview-redesigned[data-active-view="overview"] .main,.dashboard-overview-surface{margin-left:0}}
+
+.dashboard-back-top {
+  position: fixed;
+  z-index: 23;
+  right: 235px;
+  bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid #aaca51;
+  border-radius: 24px;
+  background: #d6f784;
+  color: #103a28;
+  box-shadow: 0 4px 14px #102e2226;
+  font: 700 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+.dashboard-back-top:hover { background: #c5ee58; }
+.dashboard-back-top:focus-visible { outline: 3px solid #146844; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .dashboard-back-top { right: 205px; bottom: 69px; width: 46px; padding: 0; }
+  .dashboard-back-top span { display: none; }
+}
+@media print { .dashboard-back-top { display: none; } }
