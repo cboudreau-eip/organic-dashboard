@@ -99,3 +99,38 @@ test('dashboard exposes only source-backed reports and retains chat history and 
     names.forEach((name,i) => previous[i] ? Object.defineProperty(globalThis,name,previous[i]) : delete globalThis[name]);
   }
 });
+
+test('Monthly review follows dashboard access and switches independently in both navigation menus',()=>{
+  const dom=new JSDOM('<div id="host"></div>',{url:'http://localhost/dashboard'});
+  const {window}=dom;
+  const names=['window','document','localStorage','AbortController','scrollTo','fetch'];
+  const previous=names.map(name=>Object.getOwnPropertyDescriptor(globalThis,name));
+  Object.assign(globalThis,{window,document:window.document,localStorage:window.localStorage,
+    AbortController:window.AbortController,scrollTo:()=>{},fetch:async()=>({ok:true,json:async()=>({sources:[]})})});
+  const root=document.getElementById('host');
+  let dispose;
+  try {
+    root.innerHTML=dashboardMarkup;
+    dispose=initializeDashboard(root,'test-user');
+    assert.equal(root.querySelector('[data-nav="monthly"]'),null);
+    dispose();
+    root.innerHTML=dashboardMarkup;
+    const host=document.createElement('div');
+    host.id='monthly-review-host';
+    root.querySelector('#app').before(host);
+    dispose=initializeDashboard(root,'test-user',{growthAllowed:true});
+    assert.equal(host.hidden,true);
+    for (const menu of ['nav','mobile-nav']) {
+      root.querySelector('#'+menu+' [data-nav="monthly"]').click();
+      assert.equal(host.hidden,false);
+      assert.equal(root.querySelector('#view-title').textContent,'Monthly review');
+      root.querySelector('#'+menu+' [data-nav="overview"]').click();
+      assert.equal(host.hidden,true);
+      assert.equal(root.querySelector('#organic-live-host').hidden,false);
+    }
+  } finally {
+    dispose?.();
+    names.forEach((name,i)=>previous[i]?Object.defineProperty(globalThis,name,previous[i]):delete globalThis[name]);
+    window.close();
+  }
+});

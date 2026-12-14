@@ -17,6 +17,7 @@ const views=[['overview','Overview'],['acquisition','Acquisition'],['leads','Lea
 if (growthAllowed) { views.splice(3,0,['growth','Growth Hunter']); icons.growth=icons.opportunities; }
 if (growthAllowed) {views.splice(4,0,['ai','AI visibility']);icons.ai=icons.keywords;}
 if (growthAllowed) {views.splice(5,0,['plan','Content Plan']);icons.plan=icons.content;}
+if (growthAllowed) {views.splice(6,0,['monthly','Monthly review']);icons.monthly=icons.overview;}
 function render(){
  root.dataset.activeView=state.view;
  root.dispatchEvent(new root.ownerDocument.defaultView.CustomEvent('overview-visibility',{detail:state.view==='overview'}));
@@ -27,6 +28,7 @@ function render(){
  if ($('ai-visibility-host')) $('ai-visibility-host').hidden=state.view!=='ai';
  if ($('paid-search-host')) $('paid-search-host').hidden=state.view!=='connections';
  root.dispatchEvent(new root.ownerDocument.defaultView.CustomEvent('sources-visibility', {detail:state.view==='connections'}));
+ if ($('monthly-review-host')) $('monthly-review-host').hidden=state.view!=='monthly';
  if ($('content-plan-host')) $('content-plan-host').hidden=state.view!=='plan';
  root.dispatchEvent(new root.ownerDocument.defaultView.CustomEvent('plan-visibility', {detail:state.view==='plan'}));
  root.dispatchEvent(new root.ownerDocument.defaultView.CustomEvent('ai-visibility', {detail:state.view==='ai'}));
