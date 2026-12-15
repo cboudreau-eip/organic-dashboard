@@ -94,3 +94,42 @@
 .more p {margin-bottom:12px}
 @container (max-width:920px) {.briefing {grid-template-columns:minmax(0,1fr)}}
 @container (max-width:480px) {.pageMove {grid-template-columns:1fr auto}.pageMove a {grid-column:1/-1}.priority>summary {gap:7px}}
+
+.draft {background:#fff;border-radius:14px;padding:clamp(14px,2vw,22px);border:1px solid #ccdbbf;box-shadow:0 3px 9px #122b2109;overflow-wrap:anywhere}
+.draft fieldset {min-width:0;border:0;padding:0;margin:18px 0 0}
+.draft .area {margin-bottom:4px}
+.draftBar,.tools,.itemHeading {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.draftBar,.itemHeading {justify-content:space-between}
+.draftBar h4 {margin:6px 0}
+.tools {gap:7px}
+.draft button {height:auto;min-height:39px;padding:8px 13px;line-height:1.25;font-size:13px}
+.draft button:disabled {cursor:default;opacity:.5}
+.draft .secondary {background:white;color:#155638;border-color:#bbcfc0}
+.draft .secondary:hover {background:#edf6e4}
+.fields {display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.fields :is(textarea,select,input) {box-sizing:border-box;min-width:0;max-width:100%;padding:9px 11px;font-family:inherit;font-weight:400;font-size:14px;line-height:1.5;background:#fff;border:1px solid #b8cdbf;border-radius:8px;color:var(--ink)}
+.fields label,.fields input,.fields textarea {width:100%;min-width:0}
+.fields textarea {resize:vertical;min-height:68px}
+.fields .grid {margin-top:0}
+.editItem {border-bottom:1px solid #e2e9df;padding:8px 0}
+.editItem .fields,.outline article {background:#f5f9f1;margin:10px 0;padding:15px;border-radius:10px}
+.itemHeading .disclosure {display:grid;grid-template-columns:30px minmax(0,1fr) 18px;gap:10px;align-items:center;flex:1 1 340px;background:none;text-align:left;color:var(--ink);border:0;font-size:15px;padding:6px 0;overflow-wrap:anywhere}
+.itemHeading .disclosure:hover {color:#126233;text-decoration:underline}
+.disclosure span:last-child {font-size:20px;color:#126233}
+.itemHeading .tools select {flex:1;min-width:0;height:39px;padding:6px}
+.itemHeading .tools {max-width:100%;flex-wrap:nowrap}
+.itemHeading .tools button {font-size:18px;padding:6px 12px}
+.source {border-left:3px solid #70a477;padding:3px 12px}
+.source a {color:#125936}
+.saveBar {position:sticky;bottom:0;background:#fff;z-index:2;border-top:1px solid #c9d8ca;margin-top:16px;padding:13px 0 3px}
+.saveBar p {margin:0 0 10px}
+.outline {border-top:1px solid #dbe7d9;padding-top:15px}
+.outline li {margin:6px 0}
+.outline p,.outline h3 {white-space:pre-line}
+@container (max-width:640px) {
+  .draft .tools {width:100%}
+  .draft button {flex:1 1 auto}
+  .draft .itemHeading button.secondary {flex:0 0 auto}
+  .draft .saveBar {position:static}
+  .fields :is(textarea,select,input) {font-size:16px}
+}

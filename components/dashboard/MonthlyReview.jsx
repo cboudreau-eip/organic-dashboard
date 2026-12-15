@@ -5,6 +5,7 @@ import { loadReview } from '../../lib/monthly-loader';
 import { shiftDate } from '../../lib/gsc/report';
 import { shiftMonths } from '../../lib/gsc/dates';
 import { completeThrough } from '../../lib/posthog/period';
+import MeetingDraft from './MeetingDraft';
 import s from './MonthlyReview.module.css';
 
 const number = value=>value.toLocaleString('en-US');
@@ -189,13 +190,14 @@ export default function MonthlyReview() {
   const latest=shiftMonths(shiftDate(completeThrough(),1),-1).slice(0,7);
   const [month,setMonth]=useState(latest);
   const [report,setReport]=useState(null);
+  const [locked,setLocked]=useState(false);
   const [progress,setProgress]=useState('');
   const [error,setError]=useState('');
   const active=useRef(null);
   useEffect(()=>()=>active.current?.abort(),[]);
   async function run(event) {
     event.preventDefault();
-    if (active.current) return;
+    if (active.current || locked) return;
     const controller=new AbortController();
     active.current=controller;
     setReport(null);
@@ -220,13 +222,13 @@ export default function MonthlyReview() {
       </div>
       <form onSubmit={run}>
         <label>Reporting month<input type="month" required max={latest} min="2001-01" value={month}
-          disabled={!!progress} onChange={e=>{setMonth(e.target.value);setReport(null);setError('');}}/></label>
-        <button type="submit" disabled={!!progress}>{report?'Run again':'Run review'}</button>
+          disabled={!!progress || locked} onChange={e=>{setMonth(e.target.value);setReport(null);setError('');}}/></label>
+        <button type="submit" disabled={!!progress || locked}>{report?'Run again':'Run review'}</button>
       </form>
     </div>
     {progress && <div className={s.card} role="status">{progress}</div>}
     {error && <p role="alert">{error}</p>}
-    {report && <><Analysis report={report}/><Findings report={report}/></>}
+    {report && <><MeetingDraft report={report} onLock={setLocked}/><div className={s.area}>Automated review · Original figures and recommendations</div><Analysis report={report}/><Findings report={report}/></>}
     {!progress && !report && <div className={s.card}><h3>Check coverage before the meeting</h3>
       <p>Run the review to check PostHog, Google Search Console, Bing, Datorama, Semrush and Otterly. This reads existing reports without changing imports or saved work.</p>
     </div>}
