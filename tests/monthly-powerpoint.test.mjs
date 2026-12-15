@@ -69,3 +69,38 @@ test('Rejects missing or stale saves and paginates long editorial text',async()=
   assert.match(result.join(' '),/end of findings/);
   assert.match(result.join(' '),/end of action/);
 });
+test('Charts use reported periods only, preserve zeroes and carry an editable workbook',async()=>{
+  const data=structuredClone(report);
+  const row=data.sections.find(s=>s.id==='traffic').rows[0];
+  row.values=[{status:'reported',value:40084},{status:'reported',value:0},{status:'partial',value:98765}];
+  row.changes=[null,null];
+  data.pages.push({page:'/blog/example/',sessions:75,quoteStarts:1});
+  const {zip,result}=await inspect(monthlyPresentation(data,saved,generated));
+  const charts=zip.file(/^ppt\/charts\/chart\d+\.xml$/);
+  assert.equal(charts.length,2);
+  assert.equal(zip.file(/^ppt\/embeddings\/.*\.xlsx$/).length,2);
+  const xml=(await Promise.all(charts.map(f=>f.async('string')))).join('');
+  assert.match(xml,/<c:v>40084<\/c:v>/);
+  assert.match(xml,/<c:v>0<\/c:v>/);
+  assert.doesNotMatch(xml,/98765|NaN|undefined/);
+  assert.match(result.join(' '),/75 eligible sessions · 1 quote start\b/);
+  assert.match(result.join(' '),/Verify the missing days/);
+});
+
+test('Click attribution follows saved editorial choices and keeps the original explanation in notes',async()=>{
+  const data=structuredClone(report);
+  const row=data.sections.find(s=>s.id==='google').rows[0];
+  row.values[0]={status:'reported',value:3016};
+  const driver={source:'Google',headline:'Google · 3,056 fewer clicks',text:'Original explanation.',net:-3056,exposure:-2690,ctr:-366};
+  data.analysis.drivers=[driver];
+  const custom=structuredClone(saved);
+  custom.draft.findings=driver.headline+' '+driver.text;
+  const {result,zip}=await inspect(monthlyPresentation(data,custom,generated));
+  assert.match(result.join(' '),/-2,690 -366 -3,056/);
+  const notes=await Promise.all(zip.file(/^ppt\/notesSlides\/notesSlide\d+\.xml$/).map(f=>f.async('string')));
+  assert.match(notes.join(' '),/Original explanation/);
+  custom.draft.findings='Investigate this change first.';
+  const edited=await inspect(monthlyPresentation(data,custom,generated));
+  assert.match(edited.result.join(' '),/Investigate this change first/);
+  assert.doesNotMatch(edited.result.join(' '),/-2,690/);
+});
