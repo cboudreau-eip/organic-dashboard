@@ -41,6 +41,15 @@ test('Monthly review loads only on demand, labels gaps and clears results on mon
       return Response.json({editable:true,saved});
     }
     calls.push(url);
+    if(url.endsWith('/google-updates')) return Response.json({updates:[{id:'nov',name:'November 2026 core update',
+      start:'2026-11-10',end:'2026-11-24',status:'Completed',url:'https://status.search.google.com/'}]});
+    if(url.includes('mode=custom')) {
+      const period=Object.fromEntries(new URL(url,'https://dashboard.example').searchParams);
+      const daily=Array.from({length:61},(_,i)=>({keys:[new Date(Date.UTC(2026,9,1+i)).toISOString().slice(0,10)]}));
+      return Response.json({period,daily,site:'https://www.medicarefaq.com/',availableThrough:'2026-11-30',
+        current:{clicks:11,impressions:120},previous:{clicks:25,impressions:240},
+        comparisons:{pages:[],queries:[{key:'update example',previous:{clicks:3},current:{clicks:1}}]}});
+    }
     if(url.includes('/search?') && url.endsWith('compare=previous')) {
       const daily=Array.from({length:61},(_,i)=>({keys:[new Date(Date.UTC(2026,9,1+i)).toISOString().slice(0,10)]}));
       return Response.json({daily,availableThrough:'2026-11-30',
@@ -68,6 +77,15 @@ test('Monthly review loads only on demand, labels gaps and clears results on mon
     assert.match(document.body.textContent,/No Nov 2025 baseline/);
     assert.match(document.body.textContent,/Oct 2026/);
     assert.match(document.body.textContent,/Google clicks fell by 3,056/);
+    const updates=document.querySelector('[aria-label="Google algorithm updates"]');
+    assert.match(updates.textContent,/November 2026 core update/);
+    assert.match(updates.textContent,/Matched before/);
+    assert.match(updates.textContent,/After \(early\)/);
+    const after=updates.querySelectorAll('details')[1];
+    await act(async()=>after.querySelector('summary').click());
+    assert.ok(after.open);
+    assert.match(after.textContent,/update example/);
+    assert.match(updates.textContent,/Check search intent/);
     const briefing=document.querySelector('[aria-label="Monthly briefing"]');
     const expand=async pattern=>{
       const summary=[...briefing.querySelectorAll('summary')].find(el=>pattern.test(el.textContent));

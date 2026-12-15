@@ -133,3 +133,12 @@
   .draft .saveBar {position:static}
   .fields :is(textarea,select,input) {font-size:16px}
 }
+.updates article {margin:14px 0;padding-top:2px;border-top:1px solid #dfe8de;overflow-wrap:anywhere}
+.updates a {color:#125936;text-decoration:underline}
+.updates .updateSummary {display:block;background:#edf6de;padding:10px 14px;border-radius:8px;margin-top:12px;white-space:pre-wrap}
+.updates article>div table {min-width:830px}
+.updates article>div th:first-child {width:14%}
+.updates details table {min-width:500px}
+.updates details th:first-child {width:54%}
+.updates details>p {margin:10px 0}
+.updates details {padding:10px 12px;background:#f8faf6;border-radius:8px}

@@ -5,6 +5,7 @@ import { loadReview } from '../../lib/monthly-loader';
 import { shiftDate } from '../../lib/gsc/report';
 import { shiftMonths } from '../../lib/gsc/dates';
 import { completeThrough } from '../../lib/posthog/period';
+import { metricHeaders, moverHeaders, timingNote } from '../../lib/monthly-updates';
 import MeetingDraft from './MeetingDraft';
 import s from './MonthlyReview.module.css';
 
@@ -132,6 +133,47 @@ function Analysis({report}) {
   </section>;
 }
 
+function ChangeTable({headers,rows,label}) {
+  if (!rows.length) return <p>No matched changes available.</p>;
+  return <div className={s.scroll} tabIndex={0} role="region" aria-label={label}>
+    <table><thead><tr>{headers.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+      <tbody>{rows.map(({cells,href,delta},index)=><tr key={index}>
+        <th scope="row">{href?<a href={href} target="_blank" rel="noreferrer">{cells[0]}</a>:cells[0]}</th>
+        {cells.slice(1).map((v,i)=><td key={i} className={i===cells.length-2 && delta?(delta>0?s.gain:s.loss):''}>{v}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
+
+function GoogleAnalysis({updates}) {
+  return <section className={s.card+' '+s.updates} aria-label="Google algorithm updates">
+    <h3>Google algorithm updates</h3>
+    {updates.message && <p>{updates.message}</p>}
+    {updates.events.length>0 && <p>{timingNote} Rollout comparisons may extend outside the reporting month.</p>}
+    {updates.events.map(event=><article key={event.id}>
+      <h4><a href={event.url} target="_blank" rel="noreferrer">{event.name} ↗</a></h4>
+      <p>{event.timeline} · {event.message}</p>
+      {!!event.rows.length && <>
+        <strong className={s.updateSummary}>{event.summary}</strong>
+        <ChangeTable headers={metricHeaders} rows={event.rows.map(cells=>({cells}))} label={event.name+' performance'}/>
+        <small>Click changes use the preceding equal-length baseline. Lower average position is better.</small>
+        {event.phases.filter(p=>!p.error).map(p=><details key={p.key}>
+          <summary>{p.label} rollout · Pages and search terms gaining or losing clicks</summary>
+          <p>{p.note}</p>
+          {['pages','queries'].map(k=><div key={k}>
+            <h4>{k==='pages'?'Pages':'Search terms'}</h4>
+            <ChangeTable headers={[moverHeaders[0],'Before',p.label,'Change']} rows={p[k]} label={p.label+' '+k}/>
+          </div>)}
+        </details>)}
+        <details><summary>Suggested recovery actions · {event.basis.toLowerCase()} vs. before</summary>
+          {event.actions.map(([label,body])=><p key={label}><strong>{label}</strong> · {body}</p>)}
+        </details>
+      </>}
+    </article>)}
+    <small>Updated on each review and included in PowerPoint separately from your saved meeting text.</small>
+  </section>;
+}
+
 function Findings({report}) {
   const {periods,sections,pages,snapshots}=report;
   const issues=sections.filter(section=>section.coverage[0]!=='Reported');
@@ -228,7 +270,7 @@ export default function MonthlyReview() {
     </div>
     {progress && <div className={s.card} role="status">{progress}</div>}
     {error && <p role="alert">{error}</p>}
-    {report && <><MeetingDraft report={report} onLock={setLocked}/><div className={s.area}>Automated review · Original figures and recommendations</div><Analysis report={report}/><Findings report={report}/></>}
+    {report && <><MeetingDraft report={report} onLock={setLocked}/><div className={s.area}>Automated review · Original figures and recommendations</div><Analysis report={report}/><GoogleAnalysis updates={report.updates}/><Findings report={report}/></>}
     {!progress && !report && <div className={s.card}><h3>Check coverage before the meeting</h3>
       <p>Run the review to check PostHog, Google Search Console, Bing, Datorama, Semrush and Otterly. This reads existing reports without changing imports or saved work.</p>
     </div>}
