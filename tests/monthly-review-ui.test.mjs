@@ -16,7 +16,11 @@ async function component(name,imports={}) {
   new Function('require','module','exports',code)(key=>imports[key] || (key.endsWith('.css')?{}:key.startsWith('.')?require(resolve(dirname(filename),key)+'.js'):require(key)),mod,mod.exports);
   return mod;
 }
-const mod=await component('MonthlyReview',{'./MeetingDraft':(await component('MeetingDraft')).exports});
+const downloads=[];
+const editor=await component('MeetingDraft',{'../../lib/monthly-powerpoint.js':{
+  exportPowerPoint:async (report,latest)=>downloads.push([report.month,latest.draft.headline])
+}});
+const mod=await component('MonthlyReview',{'./MeetingDraft':editor.exports});
 
 test('Monthly review loads only on demand, labels gaps and clears results on month change',async t=>{
   t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-14T15:00:00Z')});
@@ -115,9 +119,18 @@ test('Monthly review loads only on demand, labels gaps and clears results on mon
     assert.ok(!byLabel('Meeting preview').textContent.includes(excluded));
     assert.match(byLabel('Meeting preview').textContent,/Reconcile missing November days/);
     assert.match(document.body.textContent,/Partial · 8 of 30 days/);
+    const download=()=>[...panel().querySelectorAll('button')].find(b=>b.textContent==='Download PowerPoint');
+    assert.equal(download(),undefined);
     assert.equal(saved,null);
     await click('Save draft');
     assert.equal(input.disabled,false);
+    await click('Download PowerPoint');
+    assert.deepEqual(downloads,[['2026-11','November meeting priorities']]);
+    saved.version++;
+    await click('Download PowerPoint');
+    assert.match(panel().textContent,/saved draft changed/);
+    assert.equal(downloads.length,1);
+    saved.version--;
     assert.equal(saved.draft.items.filter(i=>i.group==='priority')[1].due,'2026-12-18');
     await click('Run again');
     await waitForDraft();
@@ -130,6 +143,7 @@ test('Monthly review loads only on demand, labels gaps and clears results on mon
     await click('Run again');
     await waitForDraft();
     assert.match(panel().textContent,/Source results have changed/);
+    assert.equal(download().disabled,true);
     await click('Edit meeting draft');
     assert.equal(panel().querySelector('textarea').value,'November meeting priorities');
     await click('+ Add priority');

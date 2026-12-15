@@ -104,7 +104,9 @@ function DraftPanel({report,generated,initial,onLock,reload}) {
   const baseline=saved?.draft || generated.draft;
   const dirty=JSON.stringify(draft)!==JSON.stringify(baseline);
   const stale=draft.sourceKey!==generated.draft.sourceKey;
-  const locked=dirty || saving;
+  const [exporting,setExporting]=useState(false);
+  const [exportError,setExportError]=useState('');
+  const locked=dirty || saving || exporting;
   const preview=mode==='preview';
   const closed=mode==='closed';
   useEffect(()=>{
@@ -115,6 +117,25 @@ function DraftPanel({report,generated,initial,onLock,reload}) {
     return ()=>{onLock(false);window.removeEventListener('beforeunload',guard);};
   },[locked,onLock]);
 
+  async function download() {
+    if (!saved || dirty || stale || saving || exporting || conflict || !report.analysis) return;
+    setExporting(true);
+    setExportError('');
+    try {
+      const response=await fetch(endpoint+'?month='+report.month,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+      if (!response.ok) throw Error();
+      const latest=(await response.json()).saved;
+      if (!latest || latest.version!==saved.version || latest.updated_at!==saved.updated_at ||
+          JSON.stringify(latest.draft)!==JSON.stringify(saved.draft)) {
+        setExportError('The saved draft changed. Run the review again to load the latest version.');
+        return;
+      }
+      const {exportPowerPoint}=await import('../../lib/monthly-powerpoint.js');
+      await exportPowerPoint(report,latest,generated);
+    } catch {
+      setExportError('Could not download the presentation. Your draft is safe. Check your connection and retry.');
+    } finally {setExporting(false);}
+  }
   function close() {
     if (dirty && !window.confirm('Discard unsaved changes to this meeting draft?')) return;
     if (conflict) { reload(); return; }
@@ -125,6 +146,7 @@ function DraftPanel({report,generated,initial,onLock,reload}) {
   async function save() {
     const problem=draftError(draft);
     if (problem) { setError(problem); return; }
+    setExportError('');
     setSaving(true);
     setError('');
     try {
@@ -155,27 +177,30 @@ function DraftPanel({report,generated,initial,onLock,reload}) {
           saved?'Saved '+new Date(saved.updated_at).toLocaleString('en-US'):'Based on the automated review · Not saved yet'}</p>
       </div>
       <div className={s.tools}>
-        {mode!=='edit' && <button type="button" onClick={()=>setMode('edit')} disabled={saving}>Edit meeting draft</button>}
+        {saved && <button type="button" disabled={locked || conflict || stale || !report.analysis} onClick={download}>{exporting?'Preparing PowerPoint…':'Download PowerPoint'}</button>}
+        {mode!=='edit' && <button type="button" onClick={()=>setMode('edit')} disabled={saving || exporting}>Edit meeting draft</button>}
         {!preview && <button type="button" className={s.secondary} onClick={()=>setMode('preview')}>Preview</button>}
-        {!closed && <button type="button" className={s.secondary} onClick={close} disabled={saving}>{conflict?'Load saved version':dirty?'Discard edits':'Close'}</button>}
+        {!closed && <button type="button" className={s.secondary} onClick={close} disabled={saving || exporting}>{conflict?'Load saved version':dirty?'Discard edits':'Close'}</button>}
       </div>
     </div>
-    {stale && <p role="alert" className={s.issue}>Source results have changed. Your text was preserved. Compare it with the automated review below before presenting.</p>}
+    {exportError && <p role="alert" className={s.loss}>{exportError}</p>}
+    {(!saved || dirty) && <small>Save your draft to download the PowerPoint presentation.</small>}
+    {stale && <p role="alert" className={s.issue}>Source results have changed. Your text was preserved. Compare it with the automated review below. Mark sources reviewed and save to enable the PowerPoint download.</p>}
     {!closed && <>
-      <fieldset disabled={saving}>
+      <fieldset disabled={saving || exporting}>
         {preview?<Outline draft={draft}/>:<Editor draft={draft} setDraft={setDraft} evidence={generated.evidence}/>}
       </fieldset>
       <div className={s.saveBar}>
         {error && <p role="alert" className={s.loss}>{error}</p>}
         <div className={s.draftBar}>
           <div className={s.tools}>
-            <button type="button" disabled={saving || conflict || (!!saved && !dirty)} onClick={save}>{saving?'Saving…':'Save draft'}</button>
-            <button type="button" className={s.secondary} disabled={saving} onClick={()=>setMode(preview?'edit':'preview')}>{preview?'Back to editing':'Preview draft'}</button>
+            <button type="button" disabled={saving || exporting || conflict || (!!saved && !dirty)} onClick={save}>{saving?'Saving…':'Save draft'}</button>
+            <button type="button" className={s.secondary} disabled={saving || exporting} onClick={()=>setMode(preview?'edit':'preview')}>{preview?'Back to editing':'Preview draft'}</button>
           </div>
           <div className={s.tools}>
-            {stale && report.analysis && <button type="button" className={s.secondary} disabled={saving}
+            {stale && report.analysis && <button type="button" className={s.secondary} disabled={saving || exporting}
               onClick={()=>setDraft({...draft,sourceKey:generated.draft.sourceKey})}>Mark sources reviewed</button>}
-            {report.analysis && <button type="button" className={s.secondary} disabled={saving}
+            {report.analysis && <button type="button" className={s.secondary} disabled={saving || exporting}
               onClick={()=>{if (window.confirm('Replace this working copy with the current automated findings and priorities? Your saved version stays unchanged until you save.')) {
                 setDraft(generated.draft);setError('');
               }}}>Restore suggestions</button>}
