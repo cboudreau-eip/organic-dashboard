@@ -1,3 +1,4 @@
+import { mountZipReview } from './zip-review.js';
 import { installChatHistory, MAX_MESSAGES } from './chat-history.js';
 import { startPortraitSpeech } from './speech.js';
 // Live navigation, source status, and Ask Charlie lifecycle.
@@ -18,7 +19,10 @@ if (growthAllowed) { views.splice(3,0,['growth','Growth Hunter']); icons.growth=
 if (growthAllowed) {views.splice(4,0,['ai','AI visibility']);icons.ai=icons.keywords;}
 if (growthAllowed) {views.splice(5,0,['plan','Content Plan']);icons.plan=icons.content;}
 if (growthAllowed) {views.splice(6,0,['monthly','Monthly review']);icons.monthly=icons.overview;}
+const zipReview = owner && growthAllowed ? mountZipReview(root, controller.signal) : null;
+if (zipReview) { views.splice(4,0,['zip-review','ZIP Demo']); icons['zip-review']=icons.measurement; }
 function render(){
+ zipReview?.(state.view==='zip-review');
  root.dataset.activeView=state.view;
  root.dispatchEvent(new root.ownerDocument.defaultView.CustomEvent('overview-visibility',{detail:state.view==='overview'}));
  $('organic-live-host').hidden=state.view!=='overview';
