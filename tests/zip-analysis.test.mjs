@@ -27,3 +27,9 @@ test('checks actual inbound link before suggesting a link',async()=>{
  const links=await linkChecks(p,[url,url+'drug/'],async u=>({url:u,html:html.replace('<main>','<main><a href="'+p+'">Plan</a>')}));
  assert.equal(links.length,1);assert.ok(links[0].linked);
 });
+
+test('Part D excludes unrelated top lists',async()=>{
+ const base='https://www.medicarefaq.com/faqs/';
+ const links=await linkChecks('/faqs/top-5-medicare-prescription-drug-plans/',[base+'top-10-supplement-companies/',base+'part-d-formulary/'],async url=>({url,html}));
+ assert.deepEqual(links.map(l=>l.url),[base+'part-d-formulary']);
+});

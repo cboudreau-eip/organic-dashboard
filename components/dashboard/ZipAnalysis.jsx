@@ -9,7 +9,7 @@ function Analysis({a}){
   return <>
     <h3>{a.recent?'Monitor the recent update':'Recommended next steps'}</h3>
     <p><b>{page.title}</b><br/>Updated {page.modified||'date unavailable'} · {page.zip?'ZIP invitation found':'ZIP invitation unconfirmed'} · {page.comparison?'Comparison heading found':'Comparison heading unconfirmed'}</p>
-    {a.google&&page.modified&&<p>{a.googleDays} days with Google data after the update in this window{a.googleDays?' · '+a.clicks+' clicks':''}. Changes in traffic alone cannot establish the effect of an edit.</p>}
+    {a.google&&page.modified&&<p>{a.googleDays} days with Google data after the update in this window{a.googleDays?' · '+a.clicks+(a.clicks===1?' click':' clicks'):''}. Changes in traffic alone cannot establish the effect of an edit.</p>}
     <ol>{a.actions.map(action=><li key={action}>{action}</li>)}</ol>
     <details><summary>ZIP performance by device</summary>
       <p>{period.start} – {period.end} · {b.z} ZIP sessions from {b.s} organic entries ({rate(b.z,b.s)}). Latest 28 days · {b.y} from {b.t} ({rate(b.y,b.t)}).</p>
