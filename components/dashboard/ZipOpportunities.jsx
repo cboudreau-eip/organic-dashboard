@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {categories,factors,weights} from '../../lib/growth-hunter/zip.js';
+import ZipAnalysis from './ZipAnalysis';
 import './zip-opportunities.css';
 
 const num=n=>n.toLocaleString('en-US');
@@ -25,7 +26,7 @@ function Evidence({x,close,move,first,last}){
   return <dialog ref={dialog} onClose={close} aria-label="Opportunity details">
     <div className="zo-bar"><b>#{x.n} · {x.category} · {x.score.toFixed(1)}/100</b><button onClick={close}>Close ×</button></div>
     <h2>{title(x.p)}</h2><a href={'https://www.medicarefaq.com'+x.p} target="_blank" rel="noopener noreferrer">{x.p} ↗</a>
-    <div className="zo-call"><b>Recommended action</b><p>{x.next}</p></div>
+    <ZipAnalysis key={x.p} x={x}/>
     <h3>Why this page</h3><p>{reason(x)}</p>
     <p>90 days · {num(x.z)} ZIP sessions from {num(x.s)} entries ({rate(x.rate)})<br/>
     Latest 28 days · {num(x.y)} from {num(x.t)} {x.t>0&&'('+rate(x.y/x.t)+')'}<br/>
