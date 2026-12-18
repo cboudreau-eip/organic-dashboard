@@ -1,0 +1,45 @@
+#zip-opportunities-host .zip-live {
+  color:#13392d; max-width:1360px; margin:auto; padding:18px 0 65px; font:15px/1.5 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+  & h1,& h2,& strong {font:bold clamp(24px,3vw,36px)/1.18 Georgia,serif;margin:0 0 5px}
+  & h2 {font-size:24px}
+  & a {color:#086246}
+  & small,.zo-muted {display:block;color:#52655e;font-size:13px}
+  & button,& input,& select {background:white;color:#104334;border:1px solid #c2d4c9;padding:9px 13px;border-radius:9px;font:inherit;max-width:100%;height:auto}
+  & button,summary {font-weight:600;cursor:pointer}
+  & button:disabled {opacity:.48;cursor:default}
+  & button:hover, & button:focus-visible {background:#eef8de}
+  & button[aria-pressed=true],.zo-call button {background:#124331;color:white}
+  & details,.zo-box,.zo-cards>div {background:white;border:1px solid #e1e3dc;border-radius:14px;margin:12px 0;padding:16px;box-shadow:0 3px 9px #103d2e08}
+  .zo-bar,.zo-tabs {display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:10px 0}
+  .zo-cards {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .zo-cards>div {margin:7px 0 0;border-top:4px solid #267452}
+  & strong {display:block;margin-top:6px}
+  .zo-call {background:#e6f5c8;border-radius:12px;padding:14px 18px}
+  .zo-line {display:grid;grid-template-columns:30px minmax(0,1fr) 95px repeat(4,76px);align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid #e1e7e0;border-radius:0;text-align:left;padding:13px;font-weight:400;white-space:normal}
+  .zo-line>:nth-child(n+4) {text-align:right}
+  .zo-labels {background:#edf3e9;font-weight:600;font-size:13px}
+  .zo-tag {font-size:13px;font-weight:650;padding:4px 10px;border-radius:20px;justify-self:start;background:#ddf5e6;color:#125737}
+  .Protect {background:#ffecc9;color:#784004}
+  .Improve {background:#deedff;color:#194d80}
+  .Create {background:#efe4ff;color:#593986}
+  & dialog {margin:auto;background:white;border:0;border-radius:18px;padding:24px;color:inherit;width:min(640px,94vw);max-height:88dvh;overflow:auto;box-sizing:border-box}
+  & dialog::backdrop {background:#061f18a6}
+  & dialog .zo-call {margin-top:18px}
+  @media(max-width:850px){
+    .zo-cards {grid-template-columns:repeat(2,1fr)}
+    .zo-line {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:14px;padding:12px 2px}
+    .zo-line>:first-child {grid-column:1}
+    .zo-line>:nth-child(2) {grid-column:1/-1;grid-row:2}
+    .zo-line>:nth-child(3) {grid-column:2/-1;justify-self:end}
+    .zo-line>:nth-child(n+4) {text-align:left}
+    .zo-line>:nth-child(n+4)::before {display:block;color:#50635d;font-size:12px}
+    .zo-line>:nth-child(4)::before {content:'Visits'}
+    .zo-line>:nth-child(5)::before {content:'ZIPs'}
+    .zo-line>:nth-child(6)::before {content:'ZIP rate'}
+    .zo-line>:nth-child(7)::before {content:'Score'}
+    .zo-labels {display:none}
+    .zo-tabs {justify-content:start}
+    & button {font-size:14px;padding:8px}
+  }
+}
